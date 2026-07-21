@@ -175,7 +175,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v3.3/status",
+            path = "/v3.4/status",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = false,

@@ -22,6 +22,7 @@ import com.whoisfreaks.client.models.DatabaseFileStatus
 import com.whoisfreaks.client.models.DatabaseUpdates
 import com.whoisfreaks.client.models.DateRangeStatus
 import com.whoisfreaks.client.models.NewlyStatus
+import com.whoisfreaks.client.models.ThreatFeedStatus
 
 class DatabaseFileStatusTest : ShouldSpec() {
     init {
@@ -56,6 +57,12 @@ class DatabaseFileStatusTest : ShouldSpec() {
         should("test droppedWithBacklinks") {
             // uncomment below to test the property
             //modelInstance.droppedWithBacklinks shouldBe ("TODO")
+        }
+
+        // to test the property `threatFeed`
+        should("test threatFeed") {
+            // uncomment below to test the property
+            //modelInstance.threatFeed shouldBe ("TODO")
         }
 
         // to test the property `databaseUpdates`

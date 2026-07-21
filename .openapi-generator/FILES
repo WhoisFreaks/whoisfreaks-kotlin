@@ -29,6 +29,7 @@ docs/DatabasesIPSecurityApi.md
 docs/DatabasesIPWHOISApi.md
 docs/DatabasesNewlyRegisteredApi.md
 docs/DatabasesSubdomainsApi.md
+docs/DatabasesThreatFeedApi.md
 docs/DatabasesWHOISApi.md
 docs/DateRangeStatus.md
 docs/DgaFeatures.md
@@ -89,6 +90,7 @@ docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
 docs/SubdomainsResponse.md
+docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
 docs/TyposquattingApi.md
@@ -118,6 +120,7 @@ src/main/kotlin/com/whoisfreaks/client/apis/DatabasesIPSecurityApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesIPWHOISApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesNewlyRegisteredApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesSubdomainsApi.kt
+src/main/kotlin/com/whoisfreaks/client/apis/DatabasesThreatFeedApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesWHOISApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DomainAvailabilityApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DomainReputationApi.kt
@@ -214,6 +217,7 @@ src/main/kotlin/com/whoisfreaks/client/models/SslResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslUnitInfo.kt
 src/main/kotlin/com/whoisfreaks/client/models/Subdomain.kt
 src/main/kotlin/com/whoisfreaks/client/models/SubdomainsResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/ThreatFeedStatus.kt
 src/main/kotlin/com/whoisfreaks/client/models/ThreatSource.kt
 src/main/kotlin/com/whoisfreaks/client/models/TrustSignals.kt
 src/main/kotlin/com/whoisfreaks/client/models/TyposquattingDomain.kt
@@ -236,6 +240,7 @@ src/test/kotlin/com/whoisfreaks/client/apis/DatabasesIPSecurityApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesIPWHOISApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesNewlyRegisteredApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesSubdomainsApiTest.kt
+src/test/kotlin/com/whoisfreaks/client/apis/DatabasesThreatFeedApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesWHOISApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DomainAvailabilityApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DomainReputationApiTest.kt
@@ -315,6 +320,7 @@ src/test/kotlin/com/whoisfreaks/client/models/SslResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslUnitInfoTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SubdomainTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SubdomainsResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ThreatFeedStatusTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ThreatSourceTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/TrustSignalsTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/TyposquattingDomainTest.kt

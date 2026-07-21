@@ -18,6 +18,7 @@ package com.whoisfreaks.client.models
 import com.whoisfreaks.client.models.DatabaseUpdates
 import com.whoisfreaks.client.models.DateRangeStatus
 import com.whoisfreaks.client.models.NewlyStatus
+import com.whoisfreaks.client.models.ThreatFeedStatus
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -30,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param cleanedExpired 
  * @param dropped 
  * @param droppedWithBacklinks 
+ * @param threatFeed 
  * @param databaseUpdates 
  */
 
@@ -50,6 +52,9 @@ data class DatabaseFileStatus (
 
     @Json(name = "dropped_with_backlinks")
     val droppedWithBacklinks: DateRangeStatus? = null,
+
+    @Json(name = "threat_feed")
+    val threatFeed: ThreatFeedStatus? = null,
 
     @Json(name = "database_updates")
     val databaseUpdates: DatabaseUpdates? = null
