@@ -23,7 +23,7 @@ IP Security Snapshot. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesIPSecurityApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
 try {
     val result : java.io.File = apiInstance.dbIpSecurity(date)
     println(result)

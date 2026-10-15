@@ -19,6 +19,11 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import com.whoisfreaks.client.models.BulkWhoisItem
+import com.whoisfreaks.client.models.EligibilityInfo
+import com.whoisfreaks.client.models.PersonalInformation
+import com.whoisfreaks.client.models.RegistrarInformation
+import com.whoisfreaks.client.models.RegistryData
+import com.whoisfreaks.client.models.ResellerContact
 
 class BulkWhoisItemTest : ShouldSpec() {
     init {
@@ -41,6 +46,126 @@ class BulkWhoisItemTest : ShouldSpec() {
         should("test error") {
             // uncomment below to test the property
             //modelInstance.error shouldBe ("TODO")
+        }
+
+        // to test the property `queryTime`
+        should("test queryTime") {
+            // uncomment below to test the property
+            //modelInstance.queryTime shouldBe ("TODO")
+        }
+
+        // to test the property `whoisServer`
+        should("test whoisServer") {
+            // uncomment below to test the property
+            //modelInstance.whoisServer shouldBe ("TODO")
+        }
+
+        // to test the property `domainRegistered`
+        should("test domainRegistered") {
+            // uncomment below to test the property
+            //modelInstance.domainRegistered shouldBe ("TODO")
+        }
+
+        // to test the property `secureDns`
+        should("test secureDns") {
+            // uncomment below to test the property
+            //modelInstance.secureDns shouldBe ("TODO")
+        }
+
+        // to test the property `domainHandle`
+        should("test domainHandle") {
+            // uncomment below to test the property
+            //modelInstance.domainHandle shouldBe ("TODO")
+        }
+
+        // to test the property `createDate`
+        should("test createDate") {
+            // uncomment below to test the property
+            //modelInstance.createDate shouldBe ("TODO")
+        }
+
+        // to test the property `updateDate`
+        should("test updateDate") {
+            // uncomment below to test the property
+            //modelInstance.updateDate shouldBe ("TODO")
+        }
+
+        // to test the property `expiryDate`
+        should("test expiryDate") {
+            // uncomment below to test the property
+            //modelInstance.expiryDate shouldBe ("TODO")
+        }
+
+        // to test the property `domainRegistrar`
+        should("test domainRegistrar") {
+            // uncomment below to test the property
+            //modelInstance.domainRegistrar shouldBe ("TODO")
+        }
+
+        // to test the property `resellerContact`
+        should("test resellerContact") {
+            // uncomment below to test the property
+            //modelInstance.resellerContact shouldBe ("TODO")
+        }
+
+        // to test the property `registrantContact`
+        should("test registrantContact") {
+            // uncomment below to test the property
+            //modelInstance.registrantContact shouldBe ("TODO")
+        }
+
+        // to test the property `administrativeContact`
+        should("test administrativeContact") {
+            // uncomment below to test the property
+            //modelInstance.administrativeContact shouldBe ("TODO")
+        }
+
+        // to test the property `technicalContact`
+        should("test technicalContact") {
+            // uncomment below to test the property
+            //modelInstance.technicalContact shouldBe ("TODO")
+        }
+
+        // to test the property `billingContact`
+        should("test billingContact") {
+            // uncomment below to test the property
+            //modelInstance.billingContact shouldBe ("TODO")
+        }
+
+        // to test the property `eligibilityInfo`
+        should("test eligibilityInfo") {
+            // uncomment below to test the property
+            //modelInstance.eligibilityInfo shouldBe ("TODO")
+        }
+
+        // to test the property `abuseContact`
+        should("test abuseContact") {
+            // uncomment below to test the property
+            //modelInstance.abuseContact shouldBe ("TODO")
+        }
+
+        // to test the property `nameServers`
+        should("test nameServers") {
+            // uncomment below to test the property
+            //modelInstance.nameServers shouldBe ("TODO")
+        }
+
+        // to test the property `domainStatus`
+        should("test domainStatus") {
+            // uncomment below to test the property
+            //modelInstance.domainStatus shouldBe ("TODO")
+        }
+
+        // to test the property `whoisRawDomain`
+        should("test whoisRawDomain") {
+            // uncomment below to test the property
+            //modelInstance.whoisRawDomain shouldBe ("TODO")
+        }
+
+        // to test the property `registryData`
+        should("test registryData") {
+            // uncomment below to test the property
+            //modelInstance.registryData shouldBe ("TODO")
         }
 
     }

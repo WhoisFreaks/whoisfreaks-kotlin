@@ -63,7 +63,7 @@ Configure ApiKeyAuth:
 
 IP Reputation Lookup
 
-Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 ### Example
 ```kotlin
@@ -72,7 +72,7 @@ Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = IPReputationApi()
-val ip : kotlin.String = ip_example // kotlin.String | 
+val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
 try {
     val result : IpReputationResponse = apiInstance.ipReputation(ip)
     println(result)

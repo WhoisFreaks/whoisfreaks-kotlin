@@ -24,7 +24,7 @@ WHOIS Database Daily. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesWHOISApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbWhoisDaily(date)
     println(result)
@@ -73,7 +73,7 @@ WHOIS Database Monthly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesWHOISApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbWhoisMonthly(date)
     println(result)
@@ -122,7 +122,7 @@ WHOIS Database Weekly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesWHOISApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbWhoisWeekly(date)
     println(result)

@@ -25,7 +25,7 @@ Download the daily malware threat feed (CSV)
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesThreatFeedApi()
-val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 try {
     val result : java.io.File = apiInstance.downloadThreatFeedMalware(date)
     println(result)
@@ -41,7 +41,7 @@ try {
 ### Parameters
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -57,7 +57,7 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 
 <a id="downloadThreatFeedMalwareSample"></a>
 # **downloadThreatFeedMalwareSample**
@@ -101,7 +101,7 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 
 <a id="downloadThreatFeedPhishing"></a>
 # **downloadThreatFeedPhishing**
@@ -116,7 +116,7 @@ Download the daily phishing threat feed (CSV)
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesThreatFeedApi()
-val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 try {
     val result : java.io.File = apiInstance.downloadThreatFeedPhishing(date)
     println(result)
@@ -132,7 +132,7 @@ try {
 ### Parameters
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -148,7 +148,7 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 
 <a id="downloadThreatFeedPhishingSample"></a>
 # **downloadThreatFeedPhishingSample**
@@ -192,7 +192,7 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 
 <a id="downloadThreatFeedSpam"></a>
 # **downloadThreatFeedSpam**
@@ -207,7 +207,7 @@ Download the daily spam threat feed (CSV)
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesThreatFeedApi()
-val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 try {
     val result : java.io.File = apiInstance.downloadThreatFeedSpam(date)
     println(result)
@@ -223,7 +223,7 @@ try {
 ### Parameters
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **kotlin.String**| Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -239,7 +239,7 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 
 <a id="downloadThreatFeedSpamSample"></a>
 # **downloadThreatFeedSpamSample**
@@ -283,5 +283,5 @@ Configure ApiKeyAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/octet-stream
+ - **Accept**: application/octet-stream, application/json
 

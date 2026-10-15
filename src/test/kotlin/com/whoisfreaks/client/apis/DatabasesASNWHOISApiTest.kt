@@ -30,7 +30,7 @@ class DatabasesASNWHOISApiTest : ShouldSpec() {
         // to test dbAsnWhois
         should("test dbAsnWhois") {
             // uncomment below to test dbAsnWhois
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
             //val result : java.io.File = apiInstance.dbAsnWhois(date)
             //result shouldBe ("TODO")
         }

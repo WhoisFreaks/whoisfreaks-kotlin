@@ -25,13 +25,13 @@ class BulkDomainAvailabilityRequestTest : ShouldSpec() {
         // uncomment below to create an instance of BulkDomainAvailabilityRequest
         //val modelInstance = BulkDomainAvailabilityRequest()
 
-        // to test the property `domainNames` - Mode 1 — list of full domain names. Cannot be used with tld.
+        // to test the property `domainNames` - Mode 1: list of full domain names. Cannot be used with tld.
         should("test domainNames") {
             // uncomment below to test the property
             //modelInstance.domainNames shouldBe ("TODO")
         }
 
-        // to test the property `tld` - Mode 2 — TLDs to check against the domain query param. Cannot be used with domainNames.
+        // to test the property `tld` - Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames.
         should("test tld") {
             // uncomment below to test the property
             //modelInstance.tld shouldBe ("TODO")

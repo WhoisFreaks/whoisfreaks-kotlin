@@ -39,7 +39,7 @@ class IPReputationApiTest : ShouldSpec() {
         // to test ipReputation
         should("test ipReputation") {
             // uncomment below to test ipReputation
-            //val ip : kotlin.String = ip_example // kotlin.String | 
+            //val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
             //val result : IpReputationResponse = apiInstance.ipReputation(ip)
             //result shouldBe ("TODO")
         }

@@ -94,7 +94,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyCctldRequestConfig(whois = whois, date = date, tlds = tlds)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -176,7 +178,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyCctldCleanedRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -254,7 +258,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyCctldJsonRequestConfig(date = date, tlds = tlds)
 
         return request<Unit, kotlin.collections.List<kotlin.String>>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -334,7 +340,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyDnsRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -414,7 +422,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyGtldRequestConfig(whois = whois, date = date, tlds = tlds)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -496,7 +506,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyGtldCleanedRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -574,7 +586,9 @@ class DatabasesNewlyRegisteredApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbNewlyGtldJsonRequestConfig(date = date, tlds = tlds)
 
         return request<Unit, kotlin.collections.List<kotlin.String>>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

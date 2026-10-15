@@ -166,9 +166,8 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * Historical WHOIS records for a domain
-     * 
+     * Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
      * @param domainName Domain to fetch historical WHOIS records for
-     * @param page Page number (optional)
      * @param format  (optional)
      * @return WhoisHistoricalResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -179,8 +178,8 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun whoisHistory(domainName: kotlin.String, page: kotlin.Int? = null, format: FormatWhoisHistory? = null) : WhoisHistoricalResponse {
-        val localVarResponse = whoisHistoryWithHttpInfo(domainName = domainName, page = page, format = format)
+    fun whoisHistory(domainName: kotlin.String, format: FormatWhoisHistory? = null) : WhoisHistoricalResponse {
+        val localVarResponse = whoisHistoryWithHttpInfo(domainName = domainName, format = format)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WhoisHistoricalResponse
@@ -199,9 +198,8 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * Historical WHOIS records for a domain
-     * 
+     * Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
      * @param domainName Domain to fetch historical WHOIS records for
-     * @param page Page number (optional)
      * @param format  (optional)
      * @return ApiResponse<WhoisHistoricalResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -209,8 +207,8 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun whoisHistoryWithHttpInfo(domainName: kotlin.String, page: kotlin.Int?, format: FormatWhoisHistory?) : ApiResponse<WhoisHistoricalResponse?> {
-        val localVariableConfig = whoisHistoryRequestConfig(domainName = domainName, page = page, format = format)
+    fun whoisHistoryWithHttpInfo(domainName: kotlin.String, format: FormatWhoisHistory?) : ApiResponse<WhoisHistoricalResponse?> {
+        val localVariableConfig = whoisHistoryRequestConfig(domainName = domainName, format = format)
 
         return request<Unit, WhoisHistoricalResponse>(
             localVariableConfig
@@ -221,18 +219,14 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation whoisHistory
      *
      * @param domainName Domain to fetch historical WHOIS records for
-     * @param page Page number (optional)
      * @param format  (optional)
      * @return RequestConfig
      */
-    fun whoisHistoryRequestConfig(domainName: kotlin.String, page: kotlin.Int?, format: FormatWhoisHistory?) : RequestConfig<Unit> {
+    fun whoisHistoryRequestConfig(domainName: kotlin.String, format: FormatWhoisHistory?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 put("domainName", listOf(domainName.toString()))
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (format != null) {
                     put("format", listOf(format.value))
                 }

@@ -121,7 +121,7 @@ class IPReputationApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
 
     /**
      * IP Reputation Lookup
-     * Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+     * Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
      * @param ip 
      * @return IpReputationResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -152,7 +152,7 @@ class IPReputationApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
 
     /**
      * IP Reputation Lookup
-     * Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+     * Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
      * @param ip 
      * @return ApiResponse<IpReputationResponse?>
      * @throws IllegalStateException If the request is not correctly configured

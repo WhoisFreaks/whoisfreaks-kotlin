@@ -22,8 +22,8 @@ Find typo variants of a brand. 5 credits per page.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = TyposquattingApi()
-val keyword : kotlin.String = keyword_example // kotlin.String | 
-val pattern : kotlin.String = pattern_example // kotlin.String | 
+val keyword : kotlin.String = whoisfreaks // kotlin.String | 
+val pattern : kotlin.String = whois* // kotlin.String | 
 val pageToken : kotlin.String = pageToken_example // kotlin.String | 
 try {
     val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken)

@@ -32,10 +32,10 @@ class HistoricalDnsResponseTest : ShouldSpec() {
             //modelInstance.totalPages shouldBe ("TODO")
         }
 
-        // to test the property `currenPage`
-        should("test currenPage") {
+        // to test the property `currentPage`
+        should("test currentPage") {
             // uncomment below to test the property
-            //modelInstance.currenPage shouldBe ("TODO")
+            //modelInstance.currentPage shouldBe ("TODO")
         }
 
         // to test the property `totalRecords`
@@ -44,10 +44,10 @@ class HistoricalDnsResponseTest : ShouldSpec() {
             //modelInstance.totalRecords shouldBe ("TODO")
         }
 
-        // to test the property `historicalDns`
-        should("test historicalDns") {
+        // to test the property `historicalDnsRecords`
+        should("test historicalDnsRecords") {
             // uncomment below to test the property
-            //modelInstance.historicalDns shouldBe ("TODO")
+            //modelInstance.historicalDnsRecords shouldBe ("TODO")
         }
 
     }

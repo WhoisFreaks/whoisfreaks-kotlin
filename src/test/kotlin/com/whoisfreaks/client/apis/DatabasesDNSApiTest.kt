@@ -29,7 +29,7 @@ class DatabasesDNSApiTest : ShouldSpec() {
         // to test dbDnsDaily
         should("test dbDnsDaily") {
             // uncomment below to test dbDnsDaily
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbDnsDaily(date)
             //result shouldBe ("TODO")
         }
@@ -37,7 +37,7 @@ class DatabasesDNSApiTest : ShouldSpec() {
         // to test dbDnsMonthly
         should("test dbDnsMonthly") {
             // uncomment below to test dbDnsMonthly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbDnsMonthly(date)
             //result shouldBe ("TODO")
         }
@@ -45,7 +45,7 @@ class DatabasesDNSApiTest : ShouldSpec() {
         // to test dbDnsWeekly
         should("test dbDnsWeekly") {
             // uncomment below to test dbDnsWeekly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbDnsWeekly(date)
             //result shouldBe ("TODO")
         }

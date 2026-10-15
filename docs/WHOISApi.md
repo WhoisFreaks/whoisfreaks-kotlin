@@ -63,9 +63,11 @@ Configure ApiKeyAuth:
 
 <a id="whoisHistory"></a>
 # **whoisHistory**
-> WhoisHistoricalResponse whoisHistory(domainName, page, format)
+> WhoisHistoricalResponse whoisHistory(domainName, format)
 
 Historical WHOIS records for a domain
+
+Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
 
 ### Example
 ```kotlin
@@ -74,11 +76,10 @@ Historical WHOIS records for a domain
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = WHOISApi()
-val domainName : kotlin.String = domainName_example // kotlin.String | Domain to fetch historical WHOIS records for
-val page : kotlin.Int = 56 // kotlin.Int | Page number
+val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to fetch historical WHOIS records for
 val format : kotlin.String = format_example // kotlin.String | 
 try {
-    val result : WhoisHistoricalResponse = apiInstance.whoisHistory(domainName, page, format)
+    val result : WhoisHistoricalResponse = apiInstance.whoisHistory(domainName, format)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WHOISApi#whoisHistory")
@@ -91,7 +92,6 @@ try {
 
 ### Parameters
 | **domainName** | **kotlin.String**| Domain to fetch historical WHOIS records for | |
-| **page** | **kotlin.Int**| Page number | [optional] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **format** | **kotlin.String**|  | [optional] [enum: json, xml] |
@@ -176,8 +176,8 @@ Reverse WHOIS lookup by keyword
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = WHOISApi()
-val keyword : kotlin.String = keyword_example // kotlin.String | Keyword to search across WHOIS records
-val page : kotlin.Int = 56 // kotlin.Int | Page number
+val keyword : kotlin.String = whoisfreaks // kotlin.String | Keyword to search across WHOIS records
+val page : kotlin.Int = 1 // kotlin.Int | Page number
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format)

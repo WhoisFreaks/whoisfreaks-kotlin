@@ -22,11 +22,11 @@ All subdomains including nested. 2 credits per query.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = SubdomainsApi()
-val domain : kotlin.String = domain_example // kotlin.String | 
-val after : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
-val before : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+val domain : kotlin.String = whoisfreaks.com // kotlin.String | 
+val after : java.time.LocalDate = 2026-01-01 // java.time.LocalDate | 
+val before : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
 val status : kotlin.String = status_example // kotlin.String | 
-val page : kotlin.Int = 56 // kotlin.Int | 
+val page : kotlin.Int = 1 // kotlin.Int | 
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : SubdomainsResponse = apiInstance.subdomains(domain, after, before, status, page, format)

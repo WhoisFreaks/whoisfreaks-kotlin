@@ -30,8 +30,8 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         should("test dbNewlyCctld") {
             // uncomment below to test dbNewlyCctld
             //val whois : kotlin.Boolean = true // kotlin.Boolean | 
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-            //val tlds : kotlin.String = tlds_example // kotlin.String | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val tlds : kotlin.String = com,net // kotlin.String | 
             //val result : java.io.File = apiInstance.dbNewlyCctld(whois, date, tlds)
             //result shouldBe ("TODO")
         }
@@ -39,7 +39,7 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         // to test dbNewlyCctldCleaned
         should("test dbNewlyCctldCleaned") {
             // uncomment below to test dbNewlyCctldCleaned
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbNewlyCctldCleaned(date)
             //result shouldBe ("TODO")
         }
@@ -47,8 +47,8 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         // to test dbNewlyCctldJson
         should("test dbNewlyCctldJson") {
             // uncomment below to test dbNewlyCctldJson
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-            //val tlds : kotlin.String = tlds_example // kotlin.String | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val tlds : kotlin.String = com,net // kotlin.String | 
             //val result : kotlin.collections.List<kotlin.String> = apiInstance.dbNewlyCctldJson(date, tlds)
             //result shouldBe ("TODO")
         }
@@ -56,7 +56,7 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         // to test dbNewlyDns
         should("test dbNewlyDns") {
             // uncomment below to test dbNewlyDns
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbNewlyDns(date)
             //result shouldBe ("TODO")
         }
@@ -65,8 +65,8 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         should("test dbNewlyGtld") {
             // uncomment below to test dbNewlyGtld
             //val whois : kotlin.Boolean = true // kotlin.Boolean | 
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-            //val tlds : kotlin.String = tlds_example // kotlin.String | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val tlds : kotlin.String = com,net // kotlin.String | 
             //val result : java.io.File = apiInstance.dbNewlyGtld(whois, date, tlds)
             //result shouldBe ("TODO")
         }
@@ -74,7 +74,7 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         // to test dbNewlyGtldCleaned
         should("test dbNewlyGtldCleaned") {
             // uncomment below to test dbNewlyGtldCleaned
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbNewlyGtldCleaned(date)
             //result shouldBe ("TODO")
         }
@@ -82,8 +82,8 @@ class DatabasesNewlyRegisteredApiTest : ShouldSpec() {
         // to test dbNewlyGtldJson
         should("test dbNewlyGtldJson") {
             // uncomment below to test dbNewlyGtldJson
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-            //val tlds : kotlin.String = tlds_example // kotlin.String | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val tlds : kotlin.String = com,net // kotlin.String | 
             //val result : kotlin.collections.List<kotlin.String> = apiInstance.dbNewlyGtldJson(date, tlds)
             //result shouldBe ("TODO")
         }

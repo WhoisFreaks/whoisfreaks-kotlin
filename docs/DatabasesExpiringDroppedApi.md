@@ -27,7 +27,7 @@ Dropped Domains. Returns the file/snapshot described by this operation.
 
 val apiInstance = DatabasesExpiringDroppedApi()
 val whois : kotlin.Boolean = true // kotlin.Boolean | 
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbDropped(whois, date)
     println(result)
@@ -78,7 +78,7 @@ Dropped With Backlinks. Returns the file/snapshot described by this operation.
 
 val apiInstance = DatabasesExpiringDroppedApi()
 val whois : kotlin.Boolean = true // kotlin.Boolean | 
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbDroppedBacklinks(whois, date)
     println(result)
@@ -128,8 +128,8 @@ Dropped Domains (JSON). Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesExpiringDroppedApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-val tlds : kotlin.String = tlds_example // kotlin.String | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val tlds : kotlin.String = com,net // kotlin.String | 
 try {
     val result : kotlin.collections.List<kotlin.String> = apiInstance.dbDroppedJson(date, tlds)
     println(result)
@@ -180,7 +180,7 @@ Expiring Domains. Returns the file/snapshot described by this operation.
 
 val apiInstance = DatabasesExpiringDroppedApi()
 val whois : kotlin.Boolean = true // kotlin.Boolean | 
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbExpired(whois, date)
     println(result)
@@ -230,7 +230,7 @@ Expiring Cleaned WHOIS. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesExpiringDroppedApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbExpiredCleaned(date)
     println(result)

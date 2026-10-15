@@ -19,6 +19,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import com.whoisfreaks.client.models.ErrorResponse
 
 import com.squareup.moshi.Json
 
@@ -47,7 +48,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily malware threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -78,7 +79,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily malware threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -89,14 +90,16 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedMalwareRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
     /**
      * To obtain the request config of the operation downloadThreatFeedMalware
      *
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return RequestConfig
      */
     fun downloadThreatFeedMalwareRequestConfig(date: kotlin.String?) : RequestConfig<Unit> {
@@ -108,7 +111,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -163,7 +166,9 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedMalwareSampleRequestConfig()
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -176,7 +181,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -191,7 +196,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily phishing threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -222,7 +227,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily phishing threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -233,14 +238,16 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedPhishingRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
     /**
      * To obtain the request config of the operation downloadThreatFeedPhishing
      *
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return RequestConfig
      */
     fun downloadThreatFeedPhishingRequestConfig(date: kotlin.String?) : RequestConfig<Unit> {
@@ -252,7 +259,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -307,7 +314,9 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedPhishingSampleRequestConfig()
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -320,7 +329,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -335,7 +344,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily spam threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -366,7 +375,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * Download the daily spam threat feed (CSV)
      * 
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -377,14 +386,16 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedSpamRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
     /**
      * To obtain the request config of the operation downloadThreatFeedSpam
      *
-     * @param date Feed date (yyyy-MM-dd); defaults to latest available (optional)
+     * @param date Feed date (yyyy-MM-dd); omit for the full dump of the feed (optional)
      * @return RequestConfig
      */
     fun downloadThreatFeedSpamRequestConfig(date: kotlin.String?) : RequestConfig<Unit> {
@@ -396,7 +407,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
@@ -451,7 +462,9 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableConfig = downloadThreatFeedSpamSampleRequestConfig()
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -464,7 +477,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/octet-stream, application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,

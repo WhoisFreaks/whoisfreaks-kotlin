@@ -30,7 +30,7 @@ class DatabasesIPWHOISApiTest : ShouldSpec() {
         // to test dbIpWhois
         should("test dbIpWhois") {
             // uncomment below to test dbIpWhois
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
             //val result : java.io.File = apiInstance.dbIpWhois(date)
             //result shouldBe ("TODO")
         }

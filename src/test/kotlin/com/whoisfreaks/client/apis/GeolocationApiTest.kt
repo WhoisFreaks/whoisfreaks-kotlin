@@ -39,7 +39,7 @@ class GeolocationApiTest : ShouldSpec() {
         // to test geolocation
         should("test geolocation") {
             // uncomment below to test geolocation
-            //val ip : kotlin.String = ip_example // kotlin.String | 
+            //val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
             //val result : GeolocationResponse = apiInstance.geolocation(ip)
             //result shouldBe ("TODO")
         }

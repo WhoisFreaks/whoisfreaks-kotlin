@@ -261,11 +261,13 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
         }
     }
 
-    protected inline fun <reified I, reified T: Any?> request(requestConfig: RequestConfig<I>): ApiResponse<T?> {
-        val httpUrl = baseUrl.toHttpUrlOrNull() ?: throw IllegalStateException("baseUrl is invalid.")
+    protected inline fun <reified I, reified T: Any?> request(requestConfig: RequestConfig<I>, requestBaseUrl: String = baseUrl): ApiResponse<T?> {
+        val httpUrl = requestBaseUrl.toHttpUrlOrNull() ?: throw IllegalStateException("baseUrl is invalid.")
 
-        // take authMethod from operation
-        updateAuthParams(requestConfig)
+        // take authMethod from operation; public operations (security: []) send no credentials
+        if (requestConfig.requiresAuthentication) {
+            updateAuthParams(requestConfig)
+        }
 
         val url = httpUrl.newBuilder()
             .addEncodedPathSegments(requestConfig.path.trimStart('/'))

@@ -22,9 +22,13 @@ import com.squareup.moshi.JsonClass
 /**
  * Union of all DNS record variants (A/AAAA/MX/NS/CNAME/PTR/TXT/SPF/SOA).
  *
- * @param type 
+ * @param type Numeric DNS record type: 1 A, 2 NS, 5 CNAME, 6 SOA, 12 PTR, 15 MX, 16 TXT, 28 AAAA, 99 SPF.
+ * @param dnsType Record type name, e.g. A, MX, TXT
  * @param name 
  * @param ttl 
+ * @param rawText The record in zone-file format
+ * @param rRsetType 
+ * @param singleName Target host for NS, CNAME and PTR records
  * @param address 
  * @param priority 
  * @param exchange 
@@ -32,7 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param strings 
  * @param host 
  * @param admin 
- * @param serial 
+ * @param serial SOA serial; values above 2^31 are common, so it is 64-bit
  * @param refresh 
  * @param retry 
  * @param expire 
@@ -42,14 +46,30 @@ import com.squareup.moshi.JsonClass
 
 data class DnsRecord (
 
+    /* Numeric DNS record type: 1 A, 2 NS, 5 CNAME, 6 SOA, 12 PTR, 15 MX, 16 TXT, 28 AAAA, 99 SPF. */
     @Json(name = "type")
-    val type: kotlin.String? = null,
+    val type: kotlin.Int? = null,
+
+    /* Record type name, e.g. A, MX, TXT */
+    @Json(name = "dnsType")
+    val dnsType: kotlin.String? = null,
 
     @Json(name = "name")
     val name: kotlin.String? = null,
 
     @Json(name = "ttl")
     val ttl: kotlin.Int? = null,
+
+    /* The record in zone-file format */
+    @Json(name = "rawText")
+    val rawText: kotlin.String? = null,
+
+    @Json(name = "rRsetType")
+    val rRsetType: kotlin.Int? = null,
+
+    /* Target host for NS, CNAME and PTR records */
+    @Json(name = "singleName")
+    val singleName: kotlin.String? = null,
 
     @Json(name = "address")
     val address: kotlin.String? = null,
@@ -72,8 +92,9 @@ data class DnsRecord (
     @Json(name = "admin")
     val admin: kotlin.String? = null,
 
+    /* SOA serial; values above 2^31 are common, so it is 64-bit */
     @Json(name = "serial")
-    val serial: kotlin.Int? = null,
+    val serial: kotlin.Long? = null,
 
     @Json(name = "refresh")
     val refresh: kotlin.Int? = null,

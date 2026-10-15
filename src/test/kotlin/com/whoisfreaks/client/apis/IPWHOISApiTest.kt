@@ -30,7 +30,7 @@ class IPWHOISApiTest : ShouldSpec() {
         // to test ipWhois
         should("test ipWhois") {
             // uncomment below to test ipWhois
-            //val ip : kotlin.String = ip_example // kotlin.String | 
+            //val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : IpWhoisResponse = apiInstance.ipWhois(ip, format)
             //result shouldBe ("TODO")

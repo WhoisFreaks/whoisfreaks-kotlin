@@ -19,6 +19,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import com.whoisfreaks.client.apis.DatabasesThreatFeedApi
+import com.whoisfreaks.client.models.ErrorResponse
 
 class DatabasesThreatFeedApiTest : ShouldSpec() {
     init {
@@ -28,7 +29,7 @@ class DatabasesThreatFeedApiTest : ShouldSpec() {
         // to test downloadThreatFeedMalware
         should("test downloadThreatFeedMalware") {
             // uncomment below to test downloadThreatFeedMalware
-            //val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+            //val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
             //val result : java.io.File = apiInstance.downloadThreatFeedMalware(date)
             //result shouldBe ("TODO")
         }
@@ -43,7 +44,7 @@ class DatabasesThreatFeedApiTest : ShouldSpec() {
         // to test downloadThreatFeedPhishing
         should("test downloadThreatFeedPhishing") {
             // uncomment below to test downloadThreatFeedPhishing
-            //val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+            //val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
             //val result : java.io.File = apiInstance.downloadThreatFeedPhishing(date)
             //result shouldBe ("TODO")
         }
@@ -58,7 +59,7 @@ class DatabasesThreatFeedApiTest : ShouldSpec() {
         // to test downloadThreatFeedSpam
         should("test downloadThreatFeedSpam") {
             // uncomment below to test downloadThreatFeedSpam
-            //val date : kotlin.String = date_example // kotlin.String | Feed date (yyyy-MM-dd); defaults to latest available
+            //val date : kotlin.String = 2026-10-01 // kotlin.String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
             //val result : java.io.File = apiInstance.downloadThreatFeedSpam(date)
             //result shouldBe ("TODO")
         }

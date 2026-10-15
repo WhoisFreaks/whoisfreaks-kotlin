@@ -91,7 +91,9 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
         val localVariableConfig = dbIpCityRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -163,7 +165,9 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
         val localVariableConfig = dbIpCityStatusRequestConfig()
 
         return request<Unit, SnapshotStatus>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -233,7 +237,9 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
         val localVariableConfig = dbIpCountryRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -305,7 +311,9 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
         val localVariableConfig = dbIpCountryStatusRequestConfig()
 
         return request<Unit, SnapshotStatus>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

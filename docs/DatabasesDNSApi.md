@@ -24,7 +24,7 @@ DNS Database Daily. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesDNSApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbDnsDaily(date)
     println(result)
@@ -73,7 +73,7 @@ DNS Database Monthly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesDNSApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbDnsMonthly(date)
     println(result)
@@ -122,7 +122,7 @@ DNS Database Weekly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesDNSApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbDnsWeekly(date)
     println(result)

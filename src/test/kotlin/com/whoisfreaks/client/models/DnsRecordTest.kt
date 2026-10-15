@@ -25,10 +25,16 @@ class DnsRecordTest : ShouldSpec() {
         // uncomment below to create an instance of DnsRecord
         //val modelInstance = DnsRecord()
 
-        // to test the property `type`
+        // to test the property `type` - Numeric DNS record type: 1 A, 2 NS, 5 CNAME, 6 SOA, 12 PTR, 15 MX, 16 TXT, 28 AAAA, 99 SPF.
         should("test type") {
             // uncomment below to test the property
             //modelInstance.type shouldBe ("TODO")
+        }
+
+        // to test the property `dnsType` - Record type name, e.g. A, MX, TXT
+        should("test dnsType") {
+            // uncomment below to test the property
+            //modelInstance.dnsType shouldBe ("TODO")
         }
 
         // to test the property `name`
@@ -41,6 +47,24 @@ class DnsRecordTest : ShouldSpec() {
         should("test ttl") {
             // uncomment below to test the property
             //modelInstance.ttl shouldBe ("TODO")
+        }
+
+        // to test the property `rawText` - The record in zone-file format
+        should("test rawText") {
+            // uncomment below to test the property
+            //modelInstance.rawText shouldBe ("TODO")
+        }
+
+        // to test the property `rRsetType`
+        should("test rRsetType") {
+            // uncomment below to test the property
+            //modelInstance.rRsetType shouldBe ("TODO")
+        }
+
+        // to test the property `singleName` - Target host for NS, CNAME and PTR records
+        should("test singleName") {
+            // uncomment below to test the property
+            //modelInstance.singleName shouldBe ("TODO")
         }
 
         // to test the property `address`
@@ -85,7 +109,7 @@ class DnsRecordTest : ShouldSpec() {
             //modelInstance.admin shouldBe ("TODO")
         }
 
-        // to test the property `serial`
+        // to test the property `serial` - SOA serial; values above 2^31 are common, so it is 64-bit
         should("test serial") {
             // uncomment below to test the property
             //modelInstance.serial shouldBe ("TODO")

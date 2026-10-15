@@ -22,7 +22,7 @@ WHOIS for an IP address. 1 credit.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = IPWHOISApi()
-val ip : kotlin.String = ip_example // kotlin.String | 
+val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : IpWhoisResponse = apiInstance.ipWhois(ip, format)

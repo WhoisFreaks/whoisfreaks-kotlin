@@ -30,8 +30,8 @@ class TyposquattingApiTest : ShouldSpec() {
         // to test typosquatting
         should("test typosquatting") {
             // uncomment below to test typosquatting
-            //val keyword : kotlin.String = keyword_example // kotlin.String | 
-            //val pattern : kotlin.String = pattern_example // kotlin.String | 
+            //val keyword : kotlin.String = whoisfreaks // kotlin.String | 
+            //val pattern : kotlin.String = whois* // kotlin.String | 
             //val pageToken : kotlin.String = pageToken_example // kotlin.String | 
             //val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken)
             //result shouldBe ("TODO")

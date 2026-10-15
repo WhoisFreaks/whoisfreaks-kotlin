@@ -34,7 +34,7 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsBulk
         should("test dnsBulk") {
             // uncomment below to test dnsBulk
-            //val type : kotlin.String = type_example // kotlin.String | 
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | 
             //val dnsBulkRequest : DnsBulkRequest =  // DnsBulkRequest | 
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : BulkDnsResponse = apiInstance.dnsBulk(type, dnsBulkRequest, format)
@@ -44,9 +44,9 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsHistorical
         should("test dnsHistorical") {
             // uncomment below to test dnsHistorical
-            //val domainName : kotlin.String = domainName_example // kotlin.String | 
-            //val type : kotlin.String = type_example // kotlin.String | 
-            //val page : kotlin.Int = 56 // kotlin.Int | 
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | 
+            //val page : kotlin.Int = 1 // kotlin.Int | 
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : HistoricalDnsResponse = apiInstance.dnsHistorical(domainName, type, page, format)
             //result shouldBe ("TODO")
@@ -55,9 +55,9 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsLive
         should("test dnsLive") {
             // uncomment below to test dnsLive
-            //val type : kotlin.String = type_example // kotlin.String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-            //val domainName : kotlin.String = domainName_example // kotlin.String | 
-            //val ipAddress : kotlin.String = ipAddress_example // kotlin.String | Use for PTR lookups
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
+            //val ipAddress : kotlin.String = 8.8.8.8 // kotlin.String | Use for PTR lookups
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : DnsResponse = apiInstance.dnsLive(type, domainName, ipAddress, format)
             //result shouldBe ("TODO")
@@ -66,10 +66,10 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsReverse
         should("test dnsReverse") {
             // uncomment below to test dnsReverse
-            //val `value` : kotlin.String = `value`_example // kotlin.String | IP, CIDR, or record value
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
             //val type : kotlin.String = type_example // kotlin.String | 
             //val exact : kotlin.Boolean = true // kotlin.Boolean | 
-            //val page : kotlin.Int = 56 // kotlin.Int | 
+            //val page : kotlin.Int = 1 // kotlin.Int | 
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : ReverseDnsResponse = apiInstance.dnsReverse(`value`, type, exact, page, format)
             //result shouldBe ("TODO")

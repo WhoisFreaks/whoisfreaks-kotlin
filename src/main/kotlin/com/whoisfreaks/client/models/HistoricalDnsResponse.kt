@@ -21,12 +21,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Note: 'currenPage' spelling matches the API.
+ * 
  *
  * @param totalPages 
- * @param currenPage 
+ * @param currentPage 
  * @param totalRecords 
- * @param historicalDns 
+ * @param historicalDnsRecords 
  */
 
 
@@ -35,14 +35,14 @@ data class HistoricalDnsResponse (
     @Json(name = "totalPages")
     val totalPages: kotlin.Int? = null,
 
-    @Json(name = "currenPage")
-    val currenPage: kotlin.Int? = null,
+    @Json(name = "currentPage")
+    val currentPage: kotlin.Int? = null,
 
     @Json(name = "totalRecords")
     val totalRecords: kotlin.Int? = null,
 
-    @Json(name = "historicalDns")
-    val historicalDns: kotlin.collections.List<DnsResponse>? = null
+    @Json(name = "historicalDnsRecords")
+    val historicalDnsRecords: kotlin.collections.List<DnsResponse>? = null
 
 ) : kotlin.collections.HashMap<String, kotlin.Any>() {
 

@@ -92,7 +92,9 @@ class DatabasesExpiringDroppedApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbDroppedRequestConfig(whois = whois, date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -172,7 +174,9 @@ class DatabasesExpiringDroppedApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbDroppedBacklinksRequestConfig(whois = whois, date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -254,7 +258,9 @@ class DatabasesExpiringDroppedApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbDroppedJsonRequestConfig(date = date, tlds = tlds)
 
         return request<Unit, kotlin.collections.List<kotlin.String>>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -336,7 +342,9 @@ class DatabasesExpiringDroppedApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbExpiredRequestConfig(whois = whois, date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -414,7 +422,9 @@ class DatabasesExpiringDroppedApi(basePath: kotlin.String = defaultBasePath, cli
         val localVariableConfig = dbExpiredCleanedRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

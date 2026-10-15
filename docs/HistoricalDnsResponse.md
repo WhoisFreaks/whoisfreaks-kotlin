@@ -5,9 +5,9 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **totalPages** | **kotlin.Int** |  |  [optional] |
-| **currenPage** | **kotlin.Int** |  |  [optional] |
+| **currentPage** | **kotlin.Int** |  |  [optional] |
 | **totalRecords** | **kotlin.Int** |  |  [optional] |
-| **historicalDns** | [**kotlin.collections.List&lt;DnsResponse&gt;**](DnsResponse.md) |  |  [optional] |
+| **historicalDnsRecords** | [**kotlin.collections.List&lt;DnsResponse&gt;**](DnsResponse.md) |  |  [optional] |
 
 
 

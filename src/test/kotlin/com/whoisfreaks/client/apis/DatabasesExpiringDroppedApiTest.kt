@@ -30,7 +30,7 @@ class DatabasesExpiringDroppedApiTest : ShouldSpec() {
         should("test dbDropped") {
             // uncomment below to test dbDropped
             //val whois : kotlin.Boolean = true // kotlin.Boolean | 
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbDropped(whois, date)
             //result shouldBe ("TODO")
         }
@@ -39,7 +39,7 @@ class DatabasesExpiringDroppedApiTest : ShouldSpec() {
         should("test dbDroppedBacklinks") {
             // uncomment below to test dbDroppedBacklinks
             //val whois : kotlin.Boolean = true // kotlin.Boolean | 
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbDroppedBacklinks(whois, date)
             //result shouldBe ("TODO")
         }
@@ -47,8 +47,8 @@ class DatabasesExpiringDroppedApiTest : ShouldSpec() {
         // to test dbDroppedJson
         should("test dbDroppedJson") {
             // uncomment below to test dbDroppedJson
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-            //val tlds : kotlin.String = tlds_example // kotlin.String | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val tlds : kotlin.String = com,net // kotlin.String | 
             //val result : kotlin.collections.List<kotlin.String> = apiInstance.dbDroppedJson(date, tlds)
             //result shouldBe ("TODO")
         }
@@ -57,7 +57,7 @@ class DatabasesExpiringDroppedApiTest : ShouldSpec() {
         should("test dbExpired") {
             // uncomment below to test dbExpired
             //val whois : kotlin.Boolean = true // kotlin.Boolean | 
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbExpired(whois, date)
             //result shouldBe ("TODO")
         }
@@ -65,7 +65,7 @@ class DatabasesExpiringDroppedApiTest : ShouldSpec() {
         // to test dbExpiredCleaned
         should("test dbExpiredCleaned") {
             // uncomment below to test dbExpiredCleaned
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbExpiredCleaned(date)
             //result shouldBe ("TODO")
         }

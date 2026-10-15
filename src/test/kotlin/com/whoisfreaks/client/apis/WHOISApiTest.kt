@@ -43,10 +43,9 @@ class WHOISApiTest : ShouldSpec() {
         // to test whoisHistory
         should("test whoisHistory") {
             // uncomment below to test whoisHistory
-            //val domainName : kotlin.String = domainName_example // kotlin.String | Domain to fetch historical WHOIS records for
-            //val page : kotlin.Int = 56 // kotlin.Int | Page number
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to fetch historical WHOIS records for
             //val format : kotlin.String = format_example // kotlin.String | 
-            //val result : WhoisHistoricalResponse = apiInstance.whoisHistory(domainName, page, format)
+            //val result : WhoisHistoricalResponse = apiInstance.whoisHistory(domainName, format)
             //result shouldBe ("TODO")
         }
 
@@ -62,8 +61,8 @@ class WHOISApiTest : ShouldSpec() {
         // to test whoisReverse
         should("test whoisReverse") {
             // uncomment below to test whoisReverse
-            //val keyword : kotlin.String = keyword_example // kotlin.String | Keyword to search across WHOIS records
-            //val page : kotlin.Int = 56 // kotlin.Int | Page number
+            //val keyword : kotlin.String = whoisfreaks // kotlin.String | Keyword to search across WHOIS records
+            //val page : kotlin.Int = 1 // kotlin.Int | Page number
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format)
             //result shouldBe ("TODO")

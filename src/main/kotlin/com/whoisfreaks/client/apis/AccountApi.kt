@@ -158,7 +158,9 @@ class AccountApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
         val localVariableConfig = databaseFileStatusRequestConfig()
 
         return request<Unit, DatabaseFileStatus>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

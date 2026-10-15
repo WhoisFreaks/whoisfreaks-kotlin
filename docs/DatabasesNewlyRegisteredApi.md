@@ -29,8 +29,8 @@ Newly Registered ccTLD (CSV). Returns the file/snapshot described by this operat
 
 val apiInstance = DatabasesNewlyRegisteredApi()
 val whois : kotlin.Boolean = true // kotlin.Boolean | 
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-val tlds : kotlin.String = tlds_example // kotlin.String | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val tlds : kotlin.String = com,net // kotlin.String | 
 try {
     val result : java.io.File = apiInstance.dbNewlyCctld(whois, date, tlds)
     println(result)
@@ -81,7 +81,7 @@ Newly Registered ccTLD Cleaned WHOIS (CSV). Returns the file/snapshot described 
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesNewlyRegisteredApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbNewlyCctldCleaned(date)
     println(result)
@@ -130,8 +130,8 @@ Newly Registered ccTLD (JSON). Returns the file/snapshot described by this opera
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesNewlyRegisteredApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-val tlds : kotlin.String = tlds_example // kotlin.String | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val tlds : kotlin.String = com,net // kotlin.String | 
 try {
     val result : kotlin.collections.List<kotlin.String> = apiInstance.dbNewlyCctldJson(date, tlds)
     println(result)
@@ -181,7 +181,7 @@ Newly Registered With DNS. Returns the file/snapshot described by this operation
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesNewlyRegisteredApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbNewlyDns(date)
     println(result)
@@ -231,8 +231,8 @@ Newly Registered gTLD (CSV). Returns the file/snapshot described by this operati
 
 val apiInstance = DatabasesNewlyRegisteredApi()
 val whois : kotlin.Boolean = true // kotlin.Boolean | 
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-val tlds : kotlin.String = tlds_example // kotlin.String | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val tlds : kotlin.String = com,net // kotlin.String | 
 try {
     val result : java.io.File = apiInstance.dbNewlyGtld(whois, date, tlds)
     println(result)
@@ -283,7 +283,7 @@ Newly Registered gTLD Cleaned WHOIS (CSV). Returns the file/snapshot described b
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesNewlyRegisteredApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbNewlyGtldCleaned(date)
     println(result)
@@ -332,8 +332,8 @@ Newly Registered gTLD (JSON). Returns the file/snapshot described by this operat
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesNewlyRegisteredApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
-val tlds : kotlin.String = tlds_example // kotlin.String | 
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val tlds : kotlin.String = com,net // kotlin.String | 
 try {
     val result : kotlin.collections.List<kotlin.String> = apiInstance.dbNewlyGtldJson(date, tlds)
     println(result)

@@ -72,7 +72,7 @@ Get location, ASN, currency for an IP. 1 credit.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = GeolocationApi()
-val ip : kotlin.String = ip_example // kotlin.String | 
+val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
 try {
     val result : GeolocationResponse = apiInstance.geolocation(ip)
     println(result)

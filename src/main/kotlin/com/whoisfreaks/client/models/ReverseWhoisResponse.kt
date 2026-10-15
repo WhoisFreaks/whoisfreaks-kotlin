@@ -21,7 +21,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Reverse WHOIS response. Pagination keys are capitalized (Total_Result/Total_Pages/Current_Page) as returned by the API.
+ * Reverse WHOIS response. Pagination keys (total_Result, total_Pages, current_Page) are spelled as the API returns them.
  *
  * @param totalResult 
  * @param totalPages 
@@ -32,13 +32,13 @@ import com.squareup.moshi.JsonClass
 
 data class ReverseWhoisResponse (
 
-    @Json(name = "Total_Result")
+    @Json(name = "total_Result")
     val totalResult: kotlin.Int? = null,
 
-    @Json(name = "Total_Pages")
+    @Json(name = "total_Pages")
     val totalPages: kotlin.Int? = null,
 
-    @Json(name = "Current_Page")
+    @Json(name = "current_Page")
     val currentPage: kotlin.Int? = null,
 
     @Json(name = "whois_domains_historical")

@@ -30,7 +30,7 @@ class SSLApiTest : ShouldSpec() {
         // to test sslLookup
         should("test sslLookup") {
             // uncomment below to test sslLookup
-            //val domainName : kotlin.String = domainName_example // kotlin.String | 
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
             //val chain : kotlin.Boolean = true // kotlin.Boolean | 
             //val sslRaw : kotlin.Boolean = true // kotlin.Boolean | 
             //val format : kotlin.String = format_example // kotlin.String | 

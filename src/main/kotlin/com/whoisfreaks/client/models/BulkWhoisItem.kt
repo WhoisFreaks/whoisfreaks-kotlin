@@ -15,16 +15,41 @@
 
 package com.whoisfreaks.client.models
 
+import com.whoisfreaks.client.models.EligibilityInfo
+import com.whoisfreaks.client.models.PersonalInformation
+import com.whoisfreaks.client.models.RegistrarInformation
+import com.whoisfreaks.client.models.RegistryData
+import com.whoisfreaks.client.models.ResellerContact
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * One bulk WHOIS result; success items also carry all WhoisResponse fields.
+ * One bulk WHOIS result. Successful items carry the same fields as a live WHOIS lookup.
  *
  * @param status 
  * @param domainName 
  * @param error 
+ * @param queryTime 
+ * @param whoisServer 
+ * @param domainRegistered 
+ * @param secureDns 
+ * @param domainHandle 
+ * @param createDate 
+ * @param updateDate 
+ * @param expiryDate 
+ * @param domainRegistrar 
+ * @param resellerContact 
+ * @param registrantContact 
+ * @param administrativeContact 
+ * @param technicalContact 
+ * @param billingContact 
+ * @param eligibilityInfo 
+ * @param abuseContact 
+ * @param nameServers 
+ * @param domainStatus 
+ * @param whoisRawDomain 
+ * @param registryData 
  */
 
 
@@ -37,7 +62,67 @@ data class BulkWhoisItem (
     val domainName: kotlin.String? = null,
 
     @Json(name = "error")
-    val error: kotlin.String? = null
+    val error: kotlin.String? = null,
+
+    @Json(name = "query_time")
+    val queryTime: kotlin.String? = null,
+
+    @Json(name = "whois_server")
+    val whoisServer: kotlin.String? = null,
+
+    @Json(name = "domain_registered")
+    val domainRegistered: kotlin.String? = null,
+
+    @Json(name = "secure_dns")
+    val secureDns: kotlin.Boolean? = null,
+
+    @Json(name = "domain_handle")
+    val domainHandle: kotlin.String? = null,
+
+    @Json(name = "create_date")
+    val createDate: kotlin.String? = null,
+
+    @Json(name = "update_date")
+    val updateDate: kotlin.String? = null,
+
+    @Json(name = "expiry_date")
+    val expiryDate: kotlin.String? = null,
+
+    @Json(name = "domain_registrar")
+    val domainRegistrar: RegistrarInformation? = null,
+
+    @Json(name = "reseller_contact")
+    val resellerContact: ResellerContact? = null,
+
+    @Json(name = "registrant_contact")
+    val registrantContact: PersonalInformation? = null,
+
+    @Json(name = "administrative_contact")
+    val administrativeContact: PersonalInformation? = null,
+
+    @Json(name = "technical_contact")
+    val technicalContact: PersonalInformation? = null,
+
+    @Json(name = "billing_contact")
+    val billingContact: PersonalInformation? = null,
+
+    @Json(name = "eligibility_info")
+    val eligibilityInfo: EligibilityInfo? = null,
+
+    @Json(name = "abuse_contact")
+    val abuseContact: RegistrarInformation? = null,
+
+    @Json(name = "name_servers")
+    val nameServers: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "domain_status")
+    val domainStatus: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "whois_raw_domain")
+    val whoisRawDomain: kotlin.String? = null,
+
+    @Json(name = "registry_data")
+    val registryData: RegistryData? = null
 
 ) : kotlin.collections.HashMap<String, kotlin.Any>() {
 

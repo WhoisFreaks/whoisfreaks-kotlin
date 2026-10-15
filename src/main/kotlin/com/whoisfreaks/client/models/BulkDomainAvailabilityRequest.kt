@@ -22,18 +22,18 @@ import com.squareup.moshi.JsonClass
 /**
  * Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
  *
- * @param domainNames Mode 1 — list of full domain names. Cannot be used with tld.
- * @param tld Mode 2 — TLDs to check against the domain query param. Cannot be used with domainNames.
+ * @param domainNames Mode 1: list of full domain names. Cannot be used with tld.
+ * @param tld Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames.
  */
 
 
 data class BulkDomainAvailabilityRequest (
 
-    /* Mode 1 — list of full domain names. Cannot be used with tld. */
+    /* Mode 1: list of full domain names. Cannot be used with tld. */
     @Json(name = "domainNames")
     val domainNames: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Mode 2 — TLDs to check against the domain query param. Cannot be used with domainNames. */
+    /* Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames. */
     @Json(name = "tld")
     val tld: kotlin.collections.List<kotlin.String>? = null
 

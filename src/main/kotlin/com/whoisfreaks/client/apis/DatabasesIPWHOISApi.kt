@@ -91,7 +91,9 @@ class DatabasesIPWHOISApi(basePath: kotlin.String = defaultBasePath, client: Cal
         val localVariableConfig = dbIpWhoisRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -163,7 +165,9 @@ class DatabasesIPWHOISApi(basePath: kotlin.String = defaultBasePath, client: Cal
         val localVariableConfig = dbIpWhoisStatusRequestConfig()
 
         return request<Unit, SnapshotStatus>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

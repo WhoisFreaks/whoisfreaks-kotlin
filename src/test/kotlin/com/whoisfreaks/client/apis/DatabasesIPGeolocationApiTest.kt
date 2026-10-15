@@ -30,7 +30,7 @@ class DatabasesIPGeolocationApiTest : ShouldSpec() {
         // to test dbIpCity
         should("test dbIpCity") {
             // uncomment below to test dbIpCity
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
             //val result : java.io.File = apiInstance.dbIpCity(date)
             //result shouldBe ("TODO")
         }
@@ -45,7 +45,7 @@ class DatabasesIPGeolocationApiTest : ShouldSpec() {
         // to test dbIpCountry
         should("test dbIpCountry") {
             // uncomment below to test dbIpCountry
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | 
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | 
             //val result : java.io.File = apiInstance.dbIpCountry(date)
             //result shouldBe ("TODO")
         }

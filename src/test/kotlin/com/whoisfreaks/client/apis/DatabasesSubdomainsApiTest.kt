@@ -29,7 +29,7 @@ class DatabasesSubdomainsApiTest : ShouldSpec() {
         // to test dbSubdomainsDaily
         should("test dbSubdomainsDaily") {
             // uncomment below to test dbSubdomainsDaily
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbSubdomainsDaily(date)
             //result shouldBe ("TODO")
         }
@@ -37,7 +37,7 @@ class DatabasesSubdomainsApiTest : ShouldSpec() {
         // to test dbSubdomainsMonthly
         should("test dbSubdomainsMonthly") {
             // uncomment below to test dbSubdomainsMonthly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbSubdomainsMonthly(date)
             //result shouldBe ("TODO")
         }
@@ -45,7 +45,7 @@ class DatabasesSubdomainsApiTest : ShouldSpec() {
         // to test dbSubdomainsWeekly
         should("test dbSubdomainsWeekly") {
             // uncomment below to test dbSubdomainsWeekly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbSubdomainsWeekly(date)
             //result shouldBe ("TODO")
         }

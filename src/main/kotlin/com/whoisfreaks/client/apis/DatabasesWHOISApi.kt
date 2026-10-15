@@ -90,7 +90,9 @@ class DatabasesWHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.
         val localVariableConfig = dbWhoisDailyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -166,7 +168,9 @@ class DatabasesWHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.
         val localVariableConfig = dbWhoisMonthlyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -242,7 +246,9 @@ class DatabasesWHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.
         val localVariableConfig = dbWhoisWeeklyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

@@ -90,7 +90,9 @@ class DatabasesDNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         val localVariableConfig = dbDnsDailyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -166,7 +168,9 @@ class DatabasesDNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         val localVariableConfig = dbDnsMonthlyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 
@@ -242,7 +246,9 @@ class DatabasesDNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         val localVariableConfig = dbDnsWeeklyRequestConfig(date = date)
 
         return request<Unit, java.io.File>(
-            localVariableConfig
+            localVariableConfig,
+            // Operation-level server from the spec, unless the caller chose its own basePath.
+            if (baseUrl == defaultBasePath) "https://files.whoisfreaks.com" else baseUrl
         )
     }
 

@@ -29,7 +29,7 @@ class DatabasesWHOISApiTest : ShouldSpec() {
         // to test dbWhoisDaily
         should("test dbWhoisDaily") {
             // uncomment below to test dbWhoisDaily
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbWhoisDaily(date)
             //result shouldBe ("TODO")
         }
@@ -37,7 +37,7 @@ class DatabasesWHOISApiTest : ShouldSpec() {
         // to test dbWhoisMonthly
         should("test dbWhoisMonthly") {
             // uncomment below to test dbWhoisMonthly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbWhoisMonthly(date)
             //result shouldBe ("TODO")
         }
@@ -45,7 +45,7 @@ class DatabasesWHOISApiTest : ShouldSpec() {
         // to test dbWhoisWeekly
         should("test dbWhoisWeekly") {
             // uncomment below to test dbWhoisWeekly
-            //val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+            //val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
             //val result : java.io.File = apiInstance.dbWhoisWeekly(date)
             //result shouldBe ("TODO")
         }

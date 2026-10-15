@@ -33,7 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param domainRegistrar 
  * @param nameServers 
  * @param domainStatus 
- * @param whoisRawDomain 
+ * @param whoisRawRegistery Raw registry WHOIS text (field name spelled as the API returns it)
  */
 
 
@@ -69,8 +69,9 @@ data class RegistryData (
     @Json(name = "domain_status")
     val domainStatus: kotlin.collections.List<kotlin.String>? = null,
 
-    @Json(name = "whois_raw_domain")
-    val whoisRawDomain: kotlin.String? = null
+    /* Raw registry WHOIS text (field name spelled as the API returns it) */
+    @Json(name = "whois_raw_registery")
+    val whoisRawRegistery: kotlin.String? = null
 
 ) : kotlin.collections.HashMap<String, kotlin.Any>() {
 

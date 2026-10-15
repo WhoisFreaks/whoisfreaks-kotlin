@@ -22,7 +22,7 @@ Real-time SSL cert with optional chain.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = SSLApi()
-val domainName : kotlin.String = domainName_example // kotlin.String | 
+val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
 val chain : kotlin.Boolean = true // kotlin.Boolean | 
 val sslRaw : kotlin.Boolean = true // kotlin.Boolean | 
 val format : kotlin.String = format_example // kotlin.String | 

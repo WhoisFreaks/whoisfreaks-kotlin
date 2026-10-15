@@ -25,7 +25,7 @@ Up to 100 domains + 100 IPs in one request.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DNSApi()
-val type : kotlin.String = type_example // kotlin.String | 
+val type : kotlin.String = A,MX,TXT // kotlin.String | 
 val dnsBulkRequest : DnsBulkRequest =  // DnsBulkRequest | 
 val format : kotlin.String = format_example // kotlin.String | 
 try {
@@ -78,9 +78,9 @@ All historical DNS records. 2 credits per page (100 records/page).
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DNSApi()
-val domainName : kotlin.String = domainName_example // kotlin.String | 
-val type : kotlin.String = type_example // kotlin.String | 
-val page : kotlin.Int = 56 // kotlin.Int | 
+val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
+val type : kotlin.String = A,MX,TXT // kotlin.String | 
+val page : kotlin.Int = 1 // kotlin.Int | 
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : HistoricalDnsResponse = apiInstance.dnsHistorical(domainName, type, page, format)
@@ -133,9 +133,9 @@ Real-time DNS record lookup. 1 credit per query.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DNSApi()
-val type : kotlin.String = type_example // kotlin.String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-val domainName : kotlin.String = domainName_example // kotlin.String | 
-val ipAddress : kotlin.String = ipAddress_example // kotlin.String | Use for PTR lookups
+val type : kotlin.String = A,MX,TXT // kotlin.String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
+val ipAddress : kotlin.String = 8.8.8.8 // kotlin.String | Use for PTR lookups
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : DnsResponse = apiInstance.dnsLive(type, domainName, ipAddress, format)
@@ -188,10 +188,10 @@ Search domains by IP or DNS value. 5 credits per page.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DNSApi()
-val `value` : kotlin.String = `value`_example // kotlin.String | IP, CIDR, or record value
+val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
 val type : kotlin.String = type_example // kotlin.String | 
 val exact : kotlin.Boolean = true // kotlin.Boolean | 
-val page : kotlin.Int = 56 // kotlin.Int | 
+val page : kotlin.Int = 1 // kotlin.Int | 
 val format : kotlin.String = format_example // kotlin.String | 
 try {
     val result : ReverseDnsResponse = apiInstance.dnsReverse(`value`, type, exact, page, format)

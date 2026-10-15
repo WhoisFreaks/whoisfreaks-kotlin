@@ -24,7 +24,7 @@ Subdomains Daily. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesSubdomainsApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbSubdomainsDaily(date)
     println(result)
@@ -73,7 +73,7 @@ Subdomains Monthly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesSubdomainsApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbSubdomainsMonthly(date)
     println(result)
@@ -122,7 +122,7 @@ Subdomains Weekly. Returns the file/snapshot described by this operation.
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = DatabasesSubdomainsApi()
-val date : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | yyyy-MM-dd; omit for latest
+val date : java.time.LocalDate = 2026-10-01 // java.time.LocalDate | yyyy-MM-dd; omit for latest
 try {
     val result : java.io.File = apiInstance.dbSubdomainsWeekly(date)
     println(result)

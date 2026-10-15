@@ -86,10 +86,10 @@ class RegistryDataTest : ShouldSpec() {
             //modelInstance.domainStatus shouldBe ("TODO")
         }
 
-        // to test the property `whoisRawDomain`
-        should("test whoisRawDomain") {
+        // to test the property `whoisRawRegistery` - Raw registry WHOIS text (field name spelled as the API returns it)
+        should("test whoisRawRegistery") {
             // uncomment below to test the property
-            //modelInstance.whoisRawDomain shouldBe ("TODO")
+            //modelInstance.whoisRawRegistery shouldBe ("TODO")
         }
 
     }

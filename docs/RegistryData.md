@@ -14,7 +14,7 @@
 | **domainRegistrar** | [**RegistrarInformation**](RegistrarInformation.md) |  |  [optional] |
 | **nameServers** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  [optional] |
 | **domainStatus** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  [optional] |
-| **whoisRawDomain** | **kotlin.String** |  |  [optional] |
+| **whoisRawRegistery** | **kotlin.String** | Raw registry WHOIS text (field name spelled as the API returns it) |  [optional] |
 
 
 
