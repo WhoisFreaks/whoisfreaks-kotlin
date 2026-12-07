@@ -63,7 +63,7 @@ Configure ApiKeyAuth:
 
 IP WHOIS Snapshot Status
 
-IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```kotlin
@@ -93,10 +93,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-
-Configure ApiKeyAuth:
-    ApiClient.apiKey["apiKey"] = ""
-    ApiClient.apiKeyPrefix["apiKey"] = ""
+No authorization required
 
 ### HTTP request headers
 

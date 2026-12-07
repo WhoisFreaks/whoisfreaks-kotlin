@@ -124,7 +124,7 @@ class DatabasesIPWHOISApi(basePath: kotlin.String = defaultBasePath, client: Cal
 
     /**
      * IP WHOIS Snapshot Status
-     * IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -154,7 +154,7 @@ class DatabasesIPWHOISApi(basePath: kotlin.String = defaultBasePath, client: Cal
 
     /**
      * IP WHOIS Snapshot Status
-     * IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse<SnapshotStatus?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -187,7 +187,7 @@ class DatabasesIPWHOISApi(basePath: kotlin.String = defaultBasePath, client: Cal
             path = "/v3.3/status/snapshot/ip/whois",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }

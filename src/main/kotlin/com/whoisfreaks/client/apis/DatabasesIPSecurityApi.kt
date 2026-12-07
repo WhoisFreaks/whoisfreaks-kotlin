@@ -124,7 +124,7 @@ class DatabasesIPSecurityApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -154,7 +154,7 @@ class DatabasesIPSecurityApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse<SnapshotStatus?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -187,7 +187,7 @@ class DatabasesIPSecurityApi(basePath: kotlin.String = defaultBasePath, client: 
             path = "/v3.3/status/snapshot/ip/security",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }

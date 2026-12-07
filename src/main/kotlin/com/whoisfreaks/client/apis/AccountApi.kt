@@ -187,7 +187,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return kotlin.String
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -217,7 +217,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return ApiResponse<kotlin.String?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception

@@ -125,7 +125,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the malware threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -155,7 +155,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the malware threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -188,7 +188,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
             path = "/v3.4/download/threat-feed/malware/sample",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }
@@ -273,7 +273,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the phishing threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -303,7 +303,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the phishing threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -336,7 +336,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
             path = "/v3.4/download/threat-feed/phishing/sample",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }
@@ -421,7 +421,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the spam threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return java.io.File
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -451,7 +451,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
 
     /**
      * Download a sample of the spam threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return ApiResponse<java.io.File?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -484,7 +484,7 @@ class DatabasesThreatFeedApi(basePath: kotlin.String = defaultBasePath, client: 
             path = "/v3.4/download/threat-feed/spam/sample",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }

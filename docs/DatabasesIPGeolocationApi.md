@@ -65,7 +65,7 @@ Configure ApiKeyAuth:
 
 IP to City Snapshot Status
 
-IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```kotlin
@@ -95,10 +95,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-
-Configure ApiKeyAuth:
-    ApiClient.apiKey["apiKey"] = ""
-    ApiClient.apiKeyPrefix["apiKey"] = ""
+No authorization required
 
 ### HTTP request headers
 
@@ -160,7 +157,7 @@ Configure ApiKeyAuth:
 
 IP to Country Snapshot Status
 
-IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```kotlin
@@ -190,10 +187,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-
-Configure ApiKeyAuth:
-    ApiClient.apiKey["apiKey"] = ""
-    ApiClient.apiKeyPrefix["apiKey"] = ""
+No authorization required
 
 ### HTTP request headers
 

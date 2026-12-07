@@ -124,7 +124,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -154,7 +154,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse<SnapshotStatus?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -187,7 +187,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
             path = "/v3.3/status/snapshot/ip/city",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }
@@ -270,7 +270,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -300,7 +300,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse<SnapshotStatus?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -333,7 +333,7 @@ class DatabasesIPGeolocationApi(basePath: kotlin.String = defaultBasePath, clien
             path = "/v3.3/status/snapshot/ip/country",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = true,
+            requiresAuthentication = false,
             body = localVariableBody
         )
     }
