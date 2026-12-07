@@ -22,7 +22,9 @@ import okhttp3.HttpUrl
 import com.whoisfreaks.client.models.BulkWhoisRequest
 import com.whoisfreaks.client.models.BulkWhoisResponse
 import com.whoisfreaks.client.models.ErrorResponse
+import com.whoisfreaks.client.models.ReverseWhoisCountResponse
 import com.whoisfreaks.client.models.ReverseWhoisResponse
+import com.whoisfreaks.client.models.ReverseWhoisV3Response
 import com.whoisfreaks.client.models.WhoisHistoricalResponse
 import com.whoisfreaks.client.models.WhoisResponse
 
@@ -486,6 +488,267 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v2.0/whois/reverse",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter mode
+     */
+     enum class ModeWhoisReverseCount(val value: kotlin.String) {
+         @Json(name = "default") default("default"),
+         @Json(name = "mini") mini("mini");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatWhoisReverseCount(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to "registrant")
+     * @param format  (optional, default to json)
+     * @return ReverseWhoisCountResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun whoisReverseCount(keyword: kotlin.String? = null, email: kotlin.String? = null, owner: kotlin.String? = null, company: kotlin.String? = null, mode: ModeWhoisReverseCount? = ModeWhoisReverseCount.default, exact: kotlin.Boolean? = false, includes: kotlin.String? = "registrant", format: FormatWhoisReverseCount? = FormatWhoisReverseCount.json) : ReverseWhoisCountResponse {
+        val localVarResponse = whoisReverseCountWithHttpInfo(keyword = keyword, email = email, owner = owner, company = company, mode = mode, exact = exact, includes = includes, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseWhoisCountResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to "registrant")
+     * @param format  (optional, default to json)
+     * @return ApiResponse<ReverseWhoisCountResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun whoisReverseCountWithHttpInfo(keyword: kotlin.String?, email: kotlin.String?, owner: kotlin.String?, company: kotlin.String?, mode: ModeWhoisReverseCount?, exact: kotlin.Boolean?, includes: kotlin.String?, format: FormatWhoisReverseCount?) : ApiResponse<ReverseWhoisCountResponse?> {
+        val localVariableConfig = whoisReverseCountRequestConfig(keyword = keyword, email = email, owner = owner, company = company, mode = mode, exact = exact, includes = includes, format = format)
+
+        return request<Unit, ReverseWhoisCountResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation whoisReverseCount
+     *
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to "registrant")
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun whoisReverseCountRequestConfig(keyword: kotlin.String?, email: kotlin.String?, owner: kotlin.String?, company: kotlin.String?, mode: ModeWhoisReverseCount?, exact: kotlin.Boolean?, includes: kotlin.String?, format: FormatWhoisReverseCount?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (keyword != null) {
+                    put("keyword", listOf(keyword.toString()))
+                }
+                if (email != null) {
+                    put("email", listOf(email.toString()))
+                }
+                if (owner != null) {
+                    put("owner", listOf(owner.toString()))
+                }
+                if (company != null) {
+                    put("company", listOf(company.toString()))
+                }
+                if (mode != null) {
+                    put("mode", listOf(mode.value))
+                }
+                if (exact != null) {
+                    put("exact", listOf(exact.toString()))
+                }
+                if (includes != null) {
+                    put("includes", listOf(includes.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.0/whois/reverse/count",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatWhoisReverseV3(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param email Email address to search for, matched exactly or with * as a wildcard.
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to "registrant")
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @return ReverseWhoisV3Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun whoisReverseV3(email: kotlin.String, includes: kotlin.String? = "registrant", pageToken: kotlin.String? = null, format: FormatWhoisReverseV3? = FormatWhoisReverseV3.json) : ReverseWhoisV3Response {
+        val localVarResponse = whoisReverseV3WithHttpInfo(email = email, includes = includes, pageToken = pageToken, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseWhoisV3Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param email Email address to search for, matched exactly or with * as a wildcard.
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to "registrant")
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<ReverseWhoisV3Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun whoisReverseV3WithHttpInfo(email: kotlin.String, includes: kotlin.String?, pageToken: kotlin.String?, format: FormatWhoisReverseV3?) : ApiResponse<ReverseWhoisV3Response?> {
+        val localVariableConfig = whoisReverseV3RequestConfig(email = email, includes = includes, pageToken = pageToken, format = format)
+
+        return request<Unit, ReverseWhoisV3Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation whoisReverseV3
+     *
+     * @param email Email address to search for, matched exactly or with * as a wildcard.
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to "registrant")
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun whoisReverseV3RequestConfig(email: kotlin.String, includes: kotlin.String?, pageToken: kotlin.String?, format: FormatWhoisReverseV3?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("email", listOf(email.toString()))
+                if (includes != null) {
+                    put("includes", listOf(includes.toString()))
+                }
+                if (pageToken != null) {
+                    put("pageToken", listOf(pageToken.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v3.0/whois/reverse",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

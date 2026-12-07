@@ -20,6 +20,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -50,6 +51,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -73,6 +75,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -80,10 +83,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
@@ -104,6 +110,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -122,6 +129,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 gradle/wrapper/gradle-wrapper.jar
@@ -187,6 +195,7 @@ src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ContactDetail.kt
 src/main/kotlin/com/whoisfreaks/client/models/ContactDetailsResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/ContactV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/CountryMetadata.kt
 src/main/kotlin/com/whoisfreaks/client/models/Currency.kt
 src/main/kotlin/com/whoisfreaks/client/models/DatabaseFileStatus.kt
@@ -203,6 +212,7 @@ src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainReputationInput.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainReputationResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/EligibilityInfo.kt
+src/main/kotlin/com/whoisfreaks/client/models/EligibilityInfoV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/ErrorResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/EvidenceSummary.kt
 src/main/kotlin/com/whoisfreaks/client/models/GeoAsn.kt
@@ -223,6 +233,7 @@ src/main/kotlin/com/whoisfreaks/client/models/NewlyStatus.kt
 src/main/kotlin/com/whoisfreaks/client/models/PersonalInformation.kt
 src/main/kotlin/com/whoisfreaks/client/models/PivotMatch.kt
 src/main/kotlin/com/whoisfreaks/client/models/RegistrarInformation.kt
+src/main/kotlin/com/whoisfreaks/client/models/RegistrarInformationV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/RegistryData.kt
 src/main/kotlin/com/whoisfreaks/client/models/RelatedIoc.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReputationIndicators.kt
@@ -230,10 +241,13 @@ src/main/kotlin/com/whoisfreaks/client/models/ReputationIntelligence.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReputationSignal.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReputationSignals.kt
 src/main/kotlin/com/whoisfreaks/client/models/ResellerContact.kt
+src/main/kotlin/com/whoisfreaks/client/models/ResellerContactV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV22.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV23.kt
+src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisCountResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisV3Response.kt
 src/main/kotlin/com/whoisfreaks/client/models/RiskCategory.kt
 src/main/kotlin/com/whoisfreaks/client/models/Route.kt
 src/main/kotlin/com/whoisfreaks/client/models/SignupFraudDomain.kt
@@ -252,6 +266,7 @@ src/main/kotlin/com/whoisfreaks/client/models/SslCertificatePolicy.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslExtensionsInfo.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslPublicKeyInfo.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/SslResponseV2.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslUnitInfo.kt
 src/main/kotlin/com/whoisfreaks/client/models/Subdomain.kt
 src/main/kotlin/com/whoisfreaks/client/models/SubdomainsResponse.kt
@@ -267,6 +282,7 @@ src/main/kotlin/com/whoisfreaks/client/models/WhoisHistoricalItem.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisHistoricalResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisOrganization.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisPerson.kt
+src/main/kotlin/com/whoisfreaks/client/models/WhoisRecordV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisRole.kt
 src/test/kotlin/com/whoisfreaks/client/apis/ASNWHOISApiTest.kt
@@ -310,6 +326,7 @@ src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ContactDetailTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ContactDetailsResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ContactV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/CountryMetadataTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/CurrencyTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DatabaseFileStatusTest.kt
@@ -326,6 +343,7 @@ src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainReputationInputTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainReputationResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/EligibilityInfoTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/EligibilityInfoV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ErrorResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/EvidenceSummaryTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/GeoAsnTest.kt
@@ -346,6 +364,7 @@ src/test/kotlin/com/whoisfreaks/client/models/NewlyStatusTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/PersonalInformationTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/PivotMatchTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RegistrarInformationTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/RegistrarInformationV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/RegistryDataTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RelatedIocTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReputationIndicatorsTest.kt
@@ -353,10 +372,13 @@ src/test/kotlin/com/whoisfreaks/client/models/ReputationIntelligenceTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReputationSignalTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReputationSignalsTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ResellerContactTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ResellerContactV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV22Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV23Test.kt
+src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisCountResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisV3ResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RiskCategoryTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RouteTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SignupFraudDomainReputationPivotMatchesInnerTest.kt
@@ -375,6 +397,7 @@ src/test/kotlin/com/whoisfreaks/client/models/SslCertificateTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslExtensionsInfoTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslPublicKeyInfoTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SslResponseV2Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslUnitInfoTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SubdomainTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SubdomainsResponseTest.kt
@@ -390,5 +413,6 @@ src/test/kotlin/com/whoisfreaks/client/models/WhoisHistoricalItemTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisHistoricalResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisOrganizationTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisPersonTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/WhoisRecordV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisRoleTest.kt

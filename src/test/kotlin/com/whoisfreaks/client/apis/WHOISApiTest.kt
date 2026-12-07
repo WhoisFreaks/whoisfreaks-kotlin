@@ -22,7 +22,9 @@ import com.whoisfreaks.client.apis.WHOISApi
 import com.whoisfreaks.client.models.BulkWhoisRequest
 import com.whoisfreaks.client.models.BulkWhoisResponse
 import com.whoisfreaks.client.models.ErrorResponse
+import com.whoisfreaks.client.models.ReverseWhoisCountResponse
 import com.whoisfreaks.client.models.ReverseWhoisResponse
+import com.whoisfreaks.client.models.ReverseWhoisV3Response
 import com.whoisfreaks.client.models.WhoisHistoricalResponse
 import com.whoisfreaks.client.models.WhoisResponse
 
@@ -70,6 +72,32 @@ class WHOISApiTest : ShouldSpec() {
             //val mode : kotlin.String = mode_example // kotlin.String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
             //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
             //val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format, email, owner, company, mode, exact)
+            //result shouldBe ("TODO")
+        }
+
+        // to test whoisReverseCount
+        should("test whoisReverseCount") {
+            // uncomment below to test whoisReverseCount
+            //val keyword : kotlin.String = whoisfreaks // kotlin.String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
+            //val email : kotlin.String = email_example // kotlin.String | Email address in the WHOIS record, matched exactly or with * as a wildcard.
+            //val owner : kotlin.String = owner_example // kotlin.String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+            //val company : kotlin.String = company_example // kotlin.String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+            //val mode : kotlin.String = mode_example // kotlin.String | Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
+            //val includes : kotlin.String = includes_example // kotlin.String | Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : ReverseWhoisCountResponse = apiInstance.whoisReverseCount(keyword, email, owner, company, mode, exact, includes, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test whoisReverseV3
+        should("test whoisReverseV3") {
+            // uncomment below to test whoisReverseV3
+            //val email : kotlin.String = admin@example.com // kotlin.String | Email address to search for, matched exactly or with * as a wildcard.
+            //val includes : kotlin.String = includes_example // kotlin.String | Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+            //val pageToken : kotlin.String = pageToken_example // kotlin.String | nextPageToken from the previous response. Leave out for the first page.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : ReverseWhoisV3Response = apiInstance.whoisReverseV3(email, includes, pageToken, format)
             //result shouldBe ("TODO")
         }
 

@@ -21,6 +21,7 @@ import okhttp3.HttpUrl
 
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.SslResponse
+import com.whoisfreaks.client.models.SslResponseV2
 
 import com.squareup.moshi.Json
 
@@ -148,6 +149,115 @@ class SSLApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1.0/ssl/live",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatSslLookupV2(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     * @param domainName Domain to fetch the certificates for
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @return SslResponseV2
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun sslLookupV2(domainName: kotlin.String, chain: kotlin.Boolean? = false, sslRaw: kotlin.Boolean? = false, format: FormatSslLookupV2? = FormatSslLookupV2.json) : SslResponseV2 {
+        val localVarResponse = sslLookupV2WithHttpInfo(domainName = domainName, chain = chain, sslRaw = sslRaw, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SslResponseV2
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     * @param domainName Domain to fetch the certificates for
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<SslResponseV2?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun sslLookupV2WithHttpInfo(domainName: kotlin.String, chain: kotlin.Boolean?, sslRaw: kotlin.Boolean?, format: FormatSslLookupV2?) : ApiResponse<SslResponseV2?> {
+        val localVariableConfig = sslLookupV2RequestConfig(domainName = domainName, chain = chain, sslRaw = sslRaw, format = format)
+
+        return request<Unit, SslResponseV2>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation sslLookupV2
+     *
+     * @param domainName Domain to fetch the certificates for
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun sslLookupV2RequestConfig(domainName: kotlin.String, chain: kotlin.Boolean?, sslRaw: kotlin.Boolean?, format: FormatSslLookupV2?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("domainName", listOf(domainName.toString()))
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (sslRaw != null) {
+                    put("sslRaw", listOf(sslRaw.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.0/ssl/live",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

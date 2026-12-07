@@ -21,6 +21,7 @@ import io.kotlintest.specs.ShouldSpec
 import com.whoisfreaks.client.apis.SSLApi
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.SslResponse
+import com.whoisfreaks.client.models.SslResponseV2
 
 class SSLApiTest : ShouldSpec() {
     init {
@@ -35,6 +36,17 @@ class SSLApiTest : ShouldSpec() {
             //val sslRaw : kotlin.Boolean = true // kotlin.Boolean | 
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : SslResponse = apiInstance.sslLookup(domainName, chain, sslRaw, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test sslLookupV2
+        should("test sslLookupV2") {
+            // uncomment below to test sslLookupV2
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to fetch the certificates for
+            //val chain : kotlin.Boolean = true // kotlin.Boolean | Set true to include the full certificate chain, up to the root.
+            //val sslRaw : kotlin.Boolean = true // kotlin.Boolean | Set true to include the raw PEM text of the certificates.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : SslResponseV2 = apiInstance.sslLookupV2(domainName, chain, sslRaw, format)
             //result shouldBe ("TODO")
         }
 
