@@ -58,7 +58,7 @@ A live WHOIS lookup returns structured JSON like this (trimmed):
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
 ```
 
 ## Get an API key
