@@ -16,6 +16,9 @@ docs/BulkGeolocationRequest.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
+docs/ContactDetail.md
+docs/ContactDetailsApi.md
+docs/ContactDetailsResponse.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -78,6 +81,15 @@ docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
+docs/SignupFraudDetectionApi.md
+docs/SignupFraudDomain.md
+docs/SignupFraudDomainReputation.md
+docs/SignupFraudDomainReputationPivotMatchesInner.md
+docs/SignupFraudEmail.md
+docs/SignupFraudIp.md
+docs/SignupFraudReason.md
+docs/SignupFraudRequest.md
+docs/SignupFraudResponse.md
 docs/SnapshotStatus.md
 docs/SslAlternateNames.md
 docs/SslAuthorityInfo.md
@@ -111,6 +123,7 @@ gradlew.bat
 settings.gradle
 src/main/kotlin/com/whoisfreaks/client/apis/ASNWHOISApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/AccountApi.kt
+src/main/kotlin/com/whoisfreaks/client/apis/ContactDetailsApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DNSApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesASNWHOISApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/DatabasesDNSApi.kt
@@ -128,6 +141,7 @@ src/main/kotlin/com/whoisfreaks/client/apis/GeolocationApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/IPReputationApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/IPWHOISApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/SSLApi.kt
+src/main/kotlin/com/whoisfreaks/client/apis/SignupFraudDetectionApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/SubdomainsApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/TyposquattingApi.kt
 src/main/kotlin/com/whoisfreaks/client/apis/WHOISApi.kt
@@ -161,6 +175,8 @@ src/main/kotlin/com/whoisfreaks/client/models/BulkGeolocationRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisItem.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/ContactDetail.kt
+src/main/kotlin/com/whoisfreaks/client/models/ContactDetailsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/CountryMetadata.kt
 src/main/kotlin/com/whoisfreaks/client/models/Currency.kt
 src/main/kotlin/com/whoisfreaks/client/models/DatabaseFileStatus.kt
@@ -206,6 +222,14 @@ src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/RiskCategory.kt
 src/main/kotlin/com/whoisfreaks/client/models/Route.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudDomain.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudDomainReputation.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudDomainReputationPivotMatchesInner.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudEmail.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudIp.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudReason.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudRequest.kt
+src/main/kotlin/com/whoisfreaks/client/models/SignupFraudResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/SnapshotStatus.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslAlternateNames.kt
 src/main/kotlin/com/whoisfreaks/client/models/SslAuthorityInfo.kt
@@ -231,6 +255,7 @@ src/main/kotlin/com/whoisfreaks/client/models/WhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisRole.kt
 src/test/kotlin/com/whoisfreaks/client/apis/ASNWHOISApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/AccountApiTest.kt
+src/test/kotlin/com/whoisfreaks/client/apis/ContactDetailsApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DNSApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesASNWHOISApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/DatabasesDNSApiTest.kt
@@ -248,6 +273,7 @@ src/test/kotlin/com/whoisfreaks/client/apis/GeolocationApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/IPReputationApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/IPWHOISApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/SSLApiTest.kt
+src/test/kotlin/com/whoisfreaks/client/apis/SignupFraudDetectionApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/SubdomainsApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/TyposquattingApiTest.kt
 src/test/kotlin/com/whoisfreaks/client/apis/WHOISApiTest.kt
@@ -264,6 +290,8 @@ src/test/kotlin/com/whoisfreaks/client/models/BulkGeolocationRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisItemTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ContactDetailTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/ContactDetailsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/CountryMetadataTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/CurrencyTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DatabaseFileStatusTest.kt
@@ -309,6 +337,14 @@ src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RiskCategoryTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/RouteTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudDomainReputationPivotMatchesInnerTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudDomainReputationTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudDomainTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudEmailTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudIpTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudReasonTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudRequestTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/SignupFraudResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SnapshotStatusTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslAlternateNamesTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/SslAuthorityInfoTest.kt
