@@ -58,7 +58,7 @@ A live WHOIS lookup returns structured JSON like this (trimmed):
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.26.0")
 ```
 
 ## Get an API key
@@ -246,6 +246,18 @@ All URIs are relative to `https://api.whoisfreaks.com`, except `databaseFileStat
 WHOIS, DNS, subdomain, IP, newly registered, expiring and dropped domain databases, plus the phishing, malware and spam threat feeds, are available through the `Databases*` classes. See the [full method list](docs/) for every download and status endpoint.
 
 Downloads go to https://files.whoisfreaks.com unless you pass a different basePath. Each download returns a `java.io.File` in the system temp directory that is deleted when the JVM exits (`deleteOnExit()`), so move or copy it to a permanent location.
+
+For large files, `ApiClient.stream` returns the response body as an `InputStream` instead of a temp file:
+
+```kotlin
+val db = DatabasesWHOISApi()
+
+ApiClient.stream { db.dbWhoisDaily() }.use { body ->
+    File("whois-daily.csv").outputStream().use { body.copyTo(it) }
+}
+```
+
+API errors still throw `ClientException` or `ServerException`.
 
 ## Requirements
 

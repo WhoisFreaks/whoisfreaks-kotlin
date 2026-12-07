@@ -359,11 +359,33 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      }
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * 
-     * @param keyword Keyword to search across WHOIS records
+     * enum for parameter mode
+     */
+     enum class ModeWhoisReverse(val value: kotlin.String) {
+         @Json(name = "default") default("default"),
+         @Json(name = "mini") mini("mini");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @return ReverseWhoisResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -373,8 +395,8 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun whoisReverse(keyword: kotlin.String, page: kotlin.Int? = null, format: FormatWhoisReverse? = null) : ReverseWhoisResponse {
-        val localVarResponse = whoisReverseWithHttpInfo(keyword = keyword, page = page, format = format)
+    fun whoisReverse(keyword: kotlin.String? = null, page: kotlin.Int? = null, format: FormatWhoisReverse? = null, email: kotlin.String? = null, owner: kotlin.String? = null, company: kotlin.String? = null, mode: ModeWhoisReverse? = ModeWhoisReverse.default, exact: kotlin.Boolean? = false) : ReverseWhoisResponse {
+        val localVarResponse = whoisReverseWithHttpInfo(keyword = keyword, page = page, format = format, email = email, owner = owner, company = company, mode = mode, exact = exact)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseWhoisResponse
@@ -392,19 +414,24 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
     }
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * 
-     * @param keyword Keyword to search across WHOIS records
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @return ApiResponse<ReverseWhoisResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun whoisReverseWithHttpInfo(keyword: kotlin.String, page: kotlin.Int?, format: FormatWhoisReverse?) : ApiResponse<ReverseWhoisResponse?> {
-        val localVariableConfig = whoisReverseRequestConfig(keyword = keyword, page = page, format = format)
+    fun whoisReverseWithHttpInfo(keyword: kotlin.String?, page: kotlin.Int?, format: FormatWhoisReverse?, email: kotlin.String?, owner: kotlin.String?, company: kotlin.String?, mode: ModeWhoisReverse?, exact: kotlin.Boolean?) : ApiResponse<ReverseWhoisResponse?> {
+        val localVariableConfig = whoisReverseRequestConfig(keyword = keyword, page = page, format = format, email = email, owner = owner, company = company, mode = mode, exact = exact)
 
         return request<Unit, ReverseWhoisResponse>(
             localVariableConfig
@@ -414,21 +441,43 @@ class WHOISApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
     /**
      * To obtain the request config of the operation whoisReverse
      *
-     * @param keyword Keyword to search across WHOIS records
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @return RequestConfig
      */
-    fun whoisReverseRequestConfig(keyword: kotlin.String, page: kotlin.Int?, format: FormatWhoisReverse?) : RequestConfig<Unit> {
+    fun whoisReverseRequestConfig(keyword: kotlin.String?, page: kotlin.Int?, format: FormatWhoisReverse?, email: kotlin.String?, owner: kotlin.String?, company: kotlin.String?, mode: ModeWhoisReverse?, exact: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                put("keyword", listOf(keyword.toString()))
+                if (keyword != null) {
+                    put("keyword", listOf(keyword.toString()))
+                }
                 if (page != null) {
                     put("page", listOf(page.toString()))
                 }
                 if (format != null) {
                     put("format", listOf(format.value))
+                }
+                if (email != null) {
+                    put("email", listOf(email.toString()))
+                }
+                if (owner != null) {
+                    put("owner", listOf(owner.toString()))
+                }
+                if (company != null) {
+                    put("company", listOf(company.toString()))
+                }
+                if (mode != null) {
+                    put("mode", listOf(mode.value))
+                }
+                if (exact != null) {
+                    put("exact", listOf(exact.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

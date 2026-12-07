@@ -24,7 +24,10 @@ import com.whoisfreaks.client.models.DnsBulkRequest
 import com.whoisfreaks.client.models.DnsResponse
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponse
+import com.whoisfreaks.client.models.HistoricalDnsResponseV22
 import com.whoisfreaks.client.models.ReverseDnsResponse
+import com.whoisfreaks.client.models.ReverseDnsResponseV22
+import com.whoisfreaks.client.models.ReverseDnsResponseV23
 
 import com.squareup.moshi.Json
 
@@ -259,6 +262,312 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     }
 
     /**
+     * enum for parameter sort
+     */
+     enum class SortDnsHistoricalV22(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsHistoricalV22(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsHistoricalV22(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return HistoricalDnsResponseV22
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsHistoricalV22(domainName: kotlin.String, type: kotlin.String = "all", page: kotlin.Int? = 1, sort: SortDnsHistoricalV22? = null, sortBy: SortByDnsHistoricalV22? = SortByDnsHistoricalV22.lastSeen, format: FormatDnsHistoricalV22? = FormatDnsHistoricalV22.json) : HistoricalDnsResponseV22 {
+        val localVarResponse = dnsHistoricalV22WithHttpInfo(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as HistoricalDnsResponseV22
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<HistoricalDnsResponseV22?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsHistoricalV22WithHttpInfo(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV22?, sortBy: SortByDnsHistoricalV22?, format: FormatDnsHistoricalV22?) : ApiResponse<HistoricalDnsResponseV22?> {
+        val localVariableConfig = dnsHistoricalV22RequestConfig(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, HistoricalDnsResponseV22>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsHistoricalV22
+     *
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsHistoricalV22RequestConfig(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV22?, sortBy: SortByDnsHistoricalV22?, format: FormatDnsHistoricalV22?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("domainName", listOf(domainName.toString()))
+                put("type", listOf(type.toString()))
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.2/dns/historical",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class SortDnsHistoricalV23(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsHistoricalV23(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsHistoricalV23(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return HistoricalDnsResponseV22
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsHistoricalV23(domainName: kotlin.String, type: kotlin.String = "all", page: kotlin.Int? = 1, sort: SortDnsHistoricalV23? = null, sortBy: SortByDnsHistoricalV23? = SortByDnsHistoricalV23.lastSeen, format: FormatDnsHistoricalV23? = FormatDnsHistoricalV23.json) : HistoricalDnsResponseV22 {
+        val localVarResponse = dnsHistoricalV23WithHttpInfo(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as HistoricalDnsResponseV22
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<HistoricalDnsResponseV22?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsHistoricalV23WithHttpInfo(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV23?, sortBy: SortByDnsHistoricalV23?, format: FormatDnsHistoricalV23?) : ApiResponse<HistoricalDnsResponseV22?> {
+        val localVariableConfig = dnsHistoricalV23RequestConfig(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, HistoricalDnsResponseV22>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsHistoricalV23
+     *
+     * @param domainName Domain to look up.
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsHistoricalV23RequestConfig(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV23?, sortBy: SortByDnsHistoricalV23?, format: FormatDnsHistoricalV23?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("domainName", listOf(domainName.toString()))
+                put("type", listOf(type.toString()))
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.3/dns/historical",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter format
      */
      enum class FormatDnsLive(val value: kotlin.String) {
@@ -407,13 +716,31 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      }
 
     /**
+     * enum for parameter sort
+     */
+     enum class SortDnsReverse(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
      * Reverse DNS Lookup
      * Search domains by IP or DNS value. 5 credits per page.
      * @param `value` IP, CIDR, or record value
      * @param type 
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @return ReverseDnsResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -423,8 +750,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsReverse(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean? = true, page: kotlin.Int? = 1, format: FormatDnsReverse? = FormatDnsReverse.json) : ReverseDnsResponse {
-        val localVarResponse = dnsReverseWithHttpInfo(`value` = `value`, type = type, exact = exact, page = page, format = format)
+    fun dnsReverse(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean? = false, page: kotlin.Int? = 1, format: FormatDnsReverse? = FormatDnsReverse.json, sort: SortDnsReverse? = null) : ReverseDnsResponse {
+        val localVarResponse = dnsReverseWithHttpInfo(`value` = `value`, type = type, exact = exact, page = page, format = format, sort = sort)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseDnsResponse
@@ -446,17 +773,18 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Search domains by IP or DNS value. 5 credits per page.
      * @param `value` IP, CIDR, or record value
      * @param type 
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @return ApiResponse<ReverseDnsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dnsReverseWithHttpInfo(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean?, page: kotlin.Int?, format: FormatDnsReverse?) : ApiResponse<ReverseDnsResponse?> {
-        val localVariableConfig = dnsReverseRequestConfig(`value` = `value`, type = type, exact = exact, page = page, format = format)
+    fun dnsReverseWithHttpInfo(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean?, page: kotlin.Int?, format: FormatDnsReverse?, sort: SortDnsReverse?) : ApiResponse<ReverseDnsResponse?> {
+        val localVariableConfig = dnsReverseRequestConfig(`value` = `value`, type = type, exact = exact, page = page, format = format, sort = sort)
 
         return request<Unit, ReverseDnsResponse>(
             localVariableConfig
@@ -468,12 +796,13 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      *
      * @param `value` IP, CIDR, or record value
      * @param type 
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @return RequestConfig
      */
-    fun dnsReverseRequestConfig(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean?, page: kotlin.Int?, format: FormatDnsReverse?) : RequestConfig<Unit> {
+    fun dnsReverseRequestConfig(`value`: kotlin.String, type: TypeDnsReverse, exact: kotlin.Boolean?, page: kotlin.Int?, format: FormatDnsReverse?, sort: SortDnsReverse?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -488,6 +817,9 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
                 if (format != null) {
                     put("format", listOf(format.value))
                 }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
@@ -495,6 +827,368 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v2.1/dns/reverse",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter type
+     */
+     enum class TypeDnsReverseV22(val value: kotlin.String) {
+         @Json(name = "a") a("a"),
+         @Json(name = "mx") mx("mx"),
+         @Json(name = "cname") cname("cname"),
+         @Json(name = "ns") ns("ns"),
+         @Json(name = "aaaa") aaaa("aaaa"),
+         @Json(name = "txt") txt("txt"),
+         @Json(name = "soa") soa("soa");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class SortDnsReverseV22(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsReverseV22(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsReverseV22(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ReverseDnsResponseV22
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsReverseV22(`value`: kotlin.String, type: TypeDnsReverseV22, exact: kotlin.Boolean? = false, page: kotlin.Int? = 1, sort: SortDnsReverseV22? = null, sortBy: SortByDnsReverseV22? = SortByDnsReverseV22.lastSeen, format: FormatDnsReverseV22? = FormatDnsReverseV22.json) : ReverseDnsResponseV22 {
+        val localVarResponse = dnsReverseV22WithHttpInfo(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseDnsResponseV22
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<ReverseDnsResponseV22?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsReverseV22WithHttpInfo(`value`: kotlin.String, type: TypeDnsReverseV22, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV22?, sortBy: SortByDnsReverseV22?, format: FormatDnsReverseV22?) : ApiResponse<ReverseDnsResponseV22?> {
+        val localVariableConfig = dnsReverseV22RequestConfig(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, ReverseDnsResponseV22>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsReverseV22
+     *
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsReverseV22RequestConfig(`value`: kotlin.String, type: TypeDnsReverseV22, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV22?, sortBy: SortByDnsReverseV22?, format: FormatDnsReverseV22?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("value", listOf(`value`.toString()))
+                put("type", listOf(type.value))
+                if (exact != null) {
+                    put("exact", listOf(exact.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.2/dns/reverse",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter type
+     */
+     enum class TypeDnsReverseV23(val value: kotlin.String) {
+         @Json(name = "a") a("a"),
+         @Json(name = "mx") mx("mx"),
+         @Json(name = "cname") cname("cname"),
+         @Json(name = "ns") ns("ns"),
+         @Json(name = "aaaa") aaaa("aaaa"),
+         @Json(name = "txt") txt("txt"),
+         @Json(name = "soa") soa("soa");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class SortDnsReverseV23(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsReverseV23(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsReverseV23(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ReverseDnsResponseV23
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsReverseV23(`value`: kotlin.String, type: TypeDnsReverseV23, exact: kotlin.Boolean? = false, page: kotlin.Int? = 1, sort: SortDnsReverseV23? = null, sortBy: SortByDnsReverseV23? = SortByDnsReverseV23.lastSeen, format: FormatDnsReverseV23? = FormatDnsReverseV23.json) : ReverseDnsResponseV23 {
+        val localVarResponse = dnsReverseV23WithHttpInfo(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseDnsResponseV23
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<ReverseDnsResponseV23?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsReverseV23WithHttpInfo(`value`: kotlin.String, type: TypeDnsReverseV23, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV23?, sortBy: SortByDnsReverseV23?, format: FormatDnsReverseV23?) : ApiResponse<ReverseDnsResponseV23?> {
+        val localVariableConfig = dnsReverseV23RequestConfig(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, ReverseDnsResponseV23>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsReverseV23
+     *
+     * @param `value` IP, CIDR, or record value
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsReverseV23RequestConfig(`value`: kotlin.String, type: TypeDnsReverseV23, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV23?, sortBy: SortByDnsReverseV23?, format: FormatDnsReverseV23?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("value", listOf(`value`.toString()))
+                put("type", listOf(type.value))
+                if (exact != null) {
+                    put("exact", listOf(exact.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.3/dns/reverse",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

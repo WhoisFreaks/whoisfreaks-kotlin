@@ -1,5 +1,5 @@
 group 'com.whoisfreaks'
-version '0.25.1'
+version '0.26.0'
 
 wrapper {
     gradleVersion = '8.7'
@@ -98,7 +98,7 @@ mavenPublishing {
     if (project.findProperty("signingInMemoryKey")) {
         signAllPublications()
     }
-    coordinates("com.whoisfreaks", "whoisfreaks-kotlin", "0.25.1")
+    coordinates("com.whoisfreaks", "whoisfreaks-kotlin", "0.26.0")
     pom {
         name = "WhoisFreaks Kotlin SDK"
         description = "Kotlin WHOIS API client: live, historical, reverse and bulk WHOIS, DNS lookup, domain availability, typosquatting"

@@ -20,6 +20,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import com.whoisfreaks.client.models.ErrorResponse
+import com.whoisfreaks.client.models.TyposquatSubdomainsResponse
 import com.whoisfreaks.client.models.TyposquattingResponse
 
 import com.squareup.moshi.Json
@@ -44,6 +45,100 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://api.whoisfreaks.com")
         }
+    }
+
+    /**
+     * Subdomain Typosquatting Lookup
+     * Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @return TyposquatSubdomainsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun subdomainTyposquatting(keyword: kotlin.String? = null, pattern: kotlin.String? = null, pageToken: kotlin.String? = null, fetchSize: kotlin.Int? = 100) : TyposquatSubdomainsResponse {
+        val localVarResponse = subdomainTyposquattingWithHttpInfo(keyword = keyword, pattern = pattern, pageToken = pageToken, fetchSize = fetchSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TyposquatSubdomainsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Subdomain Typosquatting Lookup
+     * Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @return ApiResponse<TyposquatSubdomainsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun subdomainTyposquattingWithHttpInfo(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, fetchSize: kotlin.Int?) : ApiResponse<TyposquatSubdomainsResponse?> {
+        val localVariableConfig = subdomainTyposquattingRequestConfig(keyword = keyword, pattern = pattern, pageToken = pageToken, fetchSize = fetchSize)
+
+        return request<Unit, TyposquatSubdomainsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation subdomainTyposquatting
+     *
+     * @param keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     * @param fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     * @return RequestConfig
+     */
+    fun subdomainTyposquattingRequestConfig(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, fetchSize: kotlin.Int?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (keyword != null) {
+                    put("keyword", listOf(keyword.toString()))
+                }
+                if (pattern != null) {
+                    put("pattern", listOf(pattern.toString()))
+                }
+                if (pageToken != null) {
+                    put("pageToken", listOf(pageToken.toString()))
+                }
+                if (fetchSize != null) {
+                    put("fetch_size", listOf(fetchSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v3.0/subdomains/typos",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
     }
 
     /**

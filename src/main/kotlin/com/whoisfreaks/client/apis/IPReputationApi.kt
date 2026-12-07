@@ -20,6 +20,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import com.whoisfreaks.client.models.BulkGeolocationRequest
+import com.whoisfreaks.client.models.BulkIpReputationV2Request
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.IpReputationResponse
 
@@ -120,6 +121,78 @@ class IPReputationApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param bulkIpReputationV2Request 
+     * @return kotlin.collections.List<IpReputationResponse>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun bulkIpReputationV2(bulkIpReputationV2Request: BulkIpReputationV2Request) : kotlin.collections.List<IpReputationResponse> {
+        val localVarResponse = bulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request = bulkIpReputationV2Request)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<IpReputationResponse>
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param bulkIpReputationV2Request 
+     * @return ApiResponse<kotlin.collections.List<IpReputationResponse>?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun bulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request: BulkIpReputationV2Request) : ApiResponse<kotlin.collections.List<IpReputationResponse>?> {
+        val localVariableConfig = bulkIpReputationV2RequestConfig(bulkIpReputationV2Request = bulkIpReputationV2Request)
+
+        return request<BulkIpReputationV2Request, kotlin.collections.List<IpReputationResponse>>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation bulkIpReputationV2
+     *
+     * @param bulkIpReputationV2Request 
+     * @return RequestConfig
+     */
+    fun bulkIpReputationV2RequestConfig(bulkIpReputationV2Request: BulkIpReputationV2Request) : RequestConfig<BulkIpReputationV2Request> {
+        val localVariableBody = bulkIpReputationV2Request
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v2.0/security",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * IP Reputation Lookup
      * Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
      * @param ip 
@@ -186,6 +259,80 @@ class IPReputationApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1.0/security",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param ip IP address to look up.
+     * @return IpReputationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun ipReputationV2(ip: kotlin.String) : IpReputationResponse {
+        val localVarResponse = ipReputationV2WithHttpInfo(ip = ip)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IpReputationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param ip IP address to look up.
+     * @return ApiResponse<IpReputationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun ipReputationV2WithHttpInfo(ip: kotlin.String) : ApiResponse<IpReputationResponse?> {
+        val localVariableConfig = ipReputationV2RequestConfig(ip = ip)
+
+        return request<Unit, IpReputationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation ipReputationV2
+     *
+     * @param ip IP address to look up.
+     * @return RequestConfig
+     */
+    fun ipReputationV2RequestConfig(ip: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("ip", listOf(ip.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.0/security",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

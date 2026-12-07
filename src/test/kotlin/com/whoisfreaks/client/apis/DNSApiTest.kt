@@ -24,7 +24,10 @@ import com.whoisfreaks.client.models.DnsBulkRequest
 import com.whoisfreaks.client.models.DnsResponse
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponse
+import com.whoisfreaks.client.models.HistoricalDnsResponseV22
 import com.whoisfreaks.client.models.ReverseDnsResponse
+import com.whoisfreaks.client.models.ReverseDnsResponseV22
+import com.whoisfreaks.client.models.ReverseDnsResponseV23
 
 class DNSApiTest : ShouldSpec() {
     init {
@@ -52,6 +55,32 @@ class DNSApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test dnsHistoricalV22
+        should("test dnsHistoricalV22") {
+            // uncomment below to test dnsHistoricalV22
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to look up.
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : HistoricalDnsResponseV22 = apiInstance.dnsHistoricalV22(domainName, type, page, sort, sortBy, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test dnsHistoricalV23
+        should("test dnsHistoricalV23") {
+            // uncomment below to test dnsHistoricalV23
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to look up.
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : HistoricalDnsResponseV22 = apiInstance.dnsHistoricalV23(domainName, type, page, sort, sortBy, format)
+            //result shouldBe ("TODO")
+        }
+
         // to test dnsLive
         should("test dnsLive") {
             // uncomment below to test dnsLive
@@ -68,10 +97,39 @@ class DNSApiTest : ShouldSpec() {
             // uncomment below to test dnsReverse
             //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
             //val type : kotlin.String = type_example // kotlin.String | 
-            //val exact : kotlin.Boolean = true // kotlin.Boolean | 
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
             //val page : kotlin.Int = 1 // kotlin.Int | 
             //val format : kotlin.String = format_example // kotlin.String | 
-            //val result : ReverseDnsResponse = apiInstance.dnsReverse(`value`, type, exact, page, format)
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val result : ReverseDnsResponse = apiInstance.dnsReverse(`value`, type, exact, page, format, sort)
+            //result shouldBe ("TODO")
+        }
+
+        // to test dnsReverseV22
+        should("test dnsReverseV22") {
+            // uncomment below to test dnsReverseV22
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
+            //val type : kotlin.String = type_example // kotlin.String | DNS record type to search by.
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : ReverseDnsResponseV22 = apiInstance.dnsReverseV22(`value`, type, exact, page, sort, sortBy, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test dnsReverseV23
+        should("test dnsReverseV23") {
+            // uncomment below to test dnsReverseV23
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
+            //val type : kotlin.String = type_example // kotlin.String | DNS record type to search by.
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : ReverseDnsResponseV23 = apiInstance.dnsReverseV23(`value`, type, exact, page, sort, sortBy, format)
             //result shouldBe ("TODO")
         }
 

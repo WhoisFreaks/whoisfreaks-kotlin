@@ -20,12 +20,24 @@ import io.kotlintest.specs.ShouldSpec
 
 import com.whoisfreaks.client.apis.TyposquattingApi
 import com.whoisfreaks.client.models.ErrorResponse
+import com.whoisfreaks.client.models.TyposquatSubdomainsResponse
 import com.whoisfreaks.client.models.TyposquattingResponse
 
 class TyposquattingApiTest : ShouldSpec() {
     init {
         // uncomment below to create an instance of TyposquattingApi
         //val apiInstance = TyposquattingApi()
+
+        // to test subdomainTyposquatting
+        should("test subdomainTyposquatting") {
+            // uncomment below to test subdomainTyposquatting
+            //val keyword : kotlin.String = paypal // kotlin.String | Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+            //val pattern : kotlin.String = paypa* // kotlin.String | Wildcard search string, where '*' matches any characters and '?' matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+            //val pageToken : kotlin.String = pageToken_example // kotlin.String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+            //val fetchSize : kotlin.Int = 56 // kotlin.Int | Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000.
+            //val result : TyposquatSubdomainsResponse = apiInstance.subdomainTyposquatting(keyword, pattern, pageToken, fetchSize)
+            //result shouldBe ("TODO")
+        }
 
         // to test typosquatting
         should("test typosquatting") {

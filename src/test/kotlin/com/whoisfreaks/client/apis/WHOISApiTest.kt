@@ -61,10 +61,15 @@ class WHOISApiTest : ShouldSpec() {
         // to test whoisReverse
         should("test whoisReverse") {
             // uncomment below to test whoisReverse
-            //val keyword : kotlin.String = whoisfreaks // kotlin.String | Keyword to search across WHOIS records
+            //val keyword : kotlin.String = whoisfreaks // kotlin.String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
             //val page : kotlin.Int = 1 // kotlin.Int | Page number
             //val format : kotlin.String = format_example // kotlin.String | 
-            //val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format)
+            //val email : kotlin.String = email_example // kotlin.String | Email address in the WHOIS record, matched exactly or as a regex.
+            //val owner : kotlin.String = owner_example // kotlin.String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+            //val company : kotlin.String = company_example // kotlin.String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+            //val mode : kotlin.String = mode_example // kotlin.String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
+            //val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format, email, owner, company, mode, exact)
             //result shouldBe ("TODO")
         }
 

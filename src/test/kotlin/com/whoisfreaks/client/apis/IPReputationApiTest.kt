@@ -20,6 +20,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import com.whoisfreaks.client.apis.IPReputationApi
 import com.whoisfreaks.client.models.BulkGeolocationRequest
+import com.whoisfreaks.client.models.BulkIpReputationV2Request
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.IpReputationResponse
 
@@ -36,11 +37,27 @@ class IPReputationApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test bulkIpReputationV2
+        should("test bulkIpReputationV2") {
+            // uncomment below to test bulkIpReputationV2
+            //val bulkIpReputationV2Request : BulkIpReputationV2Request = {"ips":["1.1.1.1","2.2.2.2","8.8.8.8"]} // BulkIpReputationV2Request | 
+            //val result : kotlin.collections.List<IpReputationResponse> = apiInstance.bulkIpReputationV2(bulkIpReputationV2Request)
+            //result shouldBe ("TODO")
+        }
+
         // to test ipReputation
         should("test ipReputation") {
             // uncomment below to test ipReputation
             //val ip : kotlin.String = 8.8.8.8 // kotlin.String | 
             //val result : IpReputationResponse = apiInstance.ipReputation(ip)
+            //result shouldBe ("TODO")
+        }
+
+        // to test ipReputationV2
+        should("test ipReputationV2") {
+            // uncomment below to test ipReputationV2
+            //val ip : kotlin.String = 8.8.8.8 // kotlin.String | IP address to look up.
+            //val result : IpReputationResponse = apiInstance.ipReputationV2(ip)
             //result shouldBe ("TODO")
         }
 

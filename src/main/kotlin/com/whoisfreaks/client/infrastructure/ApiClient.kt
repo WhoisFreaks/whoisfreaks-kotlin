@@ -16,6 +16,7 @@ import okhttp3.MultipartBody
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.Response
+import java.io.InputStream
 import java.io.BufferedWriter
 import java.io.File
 import java.io.FileWriter
@@ -31,6 +32,11 @@ import java.util.regex.Pattern
 import com.squareup.moshi.adapter
 
 val EMPTY_REQUEST: RequestBody = ByteArray(0).toRequestBody()
+
+fun interface StreamCall {
+    @Throws(Exception::class)
+    fun run()
+}
 
 open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClient) {
     companion object {
@@ -58,6 +64,27 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
 
         @JvmStatic
         val builder: OkHttpClient.Builder = OkHttpClient.Builder()
+
+        @PublishedApi
+        internal val streamTarget: ThreadLocal<Array<InputStream?>> = ThreadLocal()
+
+        @PublishedApi
+        internal object StreamOpened : RuntimeException(null, null, false, false)
+
+        @JvmStatic
+        @Throws(Exception::class)
+        fun stream(call: StreamCall): InputStream {
+            val holder = arrayOfNulls<InputStream>(1)
+            val previous = streamTarget.get()
+            streamTarget.set(holder)
+            try {
+                call.run()
+            } catch (_: StreamOpened) {
+            } finally {
+                streamTarget.set(previous)
+            }
+            return holder[0] ?: throw IllegalStateException("No API request was made inside stream")
+        }
     }
 
     /**
@@ -316,6 +343,12 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
         }.build()
 
         val response = client.newCall(request).execute()
+
+        val streamHolder = streamTarget.get()
+        if (streamHolder != null && streamHolder[0] == null && response.isSuccessful) {
+            streamHolder[0] = response.body?.byteStream() ?: ByteArray(0).inputStream()
+            throw StreamOpened
+        }
 
         val accept = response.header(ContentType)?.substringBefore(";")?.lowercase(Locale.US)
 

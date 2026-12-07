@@ -7,7 +7,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | [**bulkWhois**](WHOISApi.md#bulkWhois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup |
 | [**whoisHistory**](WHOISApi.md#whoisHistory) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain |
 | [**whoisLive**](WHOISApi.md#whoisLive) | **GET** /v2.0/whois/live | Live WHOIS Lookup |
-| [**whoisReverse**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| [**whoisReverse**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company |
 
 
 <a id="bulkWhois"></a>
@@ -165,9 +165,11 @@ Configure ApiKeyAuth:
 
 <a id="whoisReverse"></a>
 # **whoisReverse**
-> ReverseWhoisResponse whoisReverse(keyword, page, format)
+> ReverseWhoisResponse whoisReverse(keyword, page, format, email, owner, company, mode, exact)
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Example
 ```kotlin
@@ -176,11 +178,16 @@ Reverse WHOIS lookup by keyword
 //import com.whoisfreaks.client.models.*
 
 val apiInstance = WHOISApi()
-val keyword : kotlin.String = whoisfreaks // kotlin.String | Keyword to search across WHOIS records
+val keyword : kotlin.String = whoisfreaks // kotlin.String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
 val page : kotlin.Int = 1 // kotlin.Int | Page number
 val format : kotlin.String = format_example // kotlin.String | 
+val email : kotlin.String = email_example // kotlin.String | Email address in the WHOIS record, matched exactly or as a regex.
+val owner : kotlin.String = owner_example // kotlin.String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+val company : kotlin.String = company_example // kotlin.String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+val mode : kotlin.String = mode_example // kotlin.String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
 try {
-    val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format)
+    val result : ReverseWhoisResponse = apiInstance.whoisReverse(keyword, page, format, email, owner, company, mode, exact)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WHOISApi#whoisReverse")
@@ -192,11 +199,16 @@ try {
 ```
 
 ### Parameters
-| **keyword** | **kotlin.String**| Keyword to search across WHOIS records | |
+| **keyword** | **kotlin.String**| Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional] |
 | **page** | **kotlin.Int**| Page number | [optional] |
+| **format** | **kotlin.String**|  | [optional] [enum: json, xml] |
+| **email** | **kotlin.String**| Email address in the WHOIS record, matched exactly or as a regex. | [optional] |
+| **owner** | **kotlin.String**| Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **company** | **kotlin.String**| Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **mode** | **kotlin.String**| default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional] [default to default] [enum: default, mini] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **format** | **kotlin.String**|  | [optional] [enum: json, xml] |
+| **exact** | **kotlin.Boolean**| Set true to match keyword, owner or company exactly. Defaults to false. | [optional] [default to false] |
 
 ### Return type
 
