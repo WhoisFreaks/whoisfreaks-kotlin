@@ -12,6 +12,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -46,7 +47,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
@@ -188,6 +191,7 @@ src/main/kotlin/com/whoisfreaks/client/models/AsnWhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkDnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityResponseV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkGeolocationRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkIpReputationV2Request.kt
 src/main/kotlin/com/whoisfreaks/client/models/BulkWhoisItem.kt
@@ -208,7 +212,9 @@ src/main/kotlin/com/whoisfreaks/client/models/DnsEntryV22.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsRecord.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItem.kt
+src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponseV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainReputationInput.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainReputationResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/EligibilityInfo.kt
@@ -319,6 +325,7 @@ src/test/kotlin/com/whoisfreaks/client/models/AsnWhoisResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkDnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/BulkDomainAvailabilityResponseV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkGeolocationRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkIpReputationV2RequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/BulkWhoisItemTest.kt
@@ -339,7 +346,9 @@ src/test/kotlin/com/whoisfreaks/client/models/DnsEntryV22Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsRecordTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityResponseV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainReputationInputTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainReputationResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/EligibilityInfoTest.kt

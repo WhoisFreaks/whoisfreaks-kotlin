@@ -21,7 +21,9 @@ import io.kotlintest.specs.ShouldSpec
 import com.whoisfreaks.client.apis.DomainAvailabilityApi
 import com.whoisfreaks.client.models.BulkDomainAvailabilityRequest
 import com.whoisfreaks.client.models.BulkDomainAvailabilityResponse
+import com.whoisfreaks.client.models.BulkDomainAvailabilityResponseV3
 import com.whoisfreaks.client.models.DomainAvailabilityResponse
+import com.whoisfreaks.client.models.DomainAvailabilityResponseV3
 import com.whoisfreaks.client.models.ErrorResponse
 
 class DomainAvailabilityApiTest : ShouldSpec() {
@@ -39,6 +41,16 @@ class DomainAvailabilityApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test bulkDomainAvailabilityV3
+        should("test bulkDomainAvailabilityV3") {
+            // uncomment below to test bulkDomainAvailabilityV3
+            //val bulkDomainAvailabilityRequest : BulkDomainAvailabilityRequest =  // BulkDomainAvailabilityRequest | 
+            //val domain : kotlin.String = whoisfreaks.com // kotlin.String | Required for TLD-mode bulk check (base domain).
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : BulkDomainAvailabilityResponseV3 = apiInstance.bulkDomainAvailabilityV3(bulkDomainAvailabilityRequest, domain, format)
+            //result shouldBe ("TODO")
+        }
+
         // to test domainAvailabilityV2
         should("test domainAvailabilityV2") {
             // uncomment below to test domainAvailabilityV2
@@ -47,6 +59,17 @@ class DomainAvailabilityApiTest : ShouldSpec() {
             //val count : kotlin.Int = 56 // kotlin.Int | Number of TLD suggestions to return when sug=true. Maximum is 100.
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : DomainAvailabilityResponse = apiInstance.domainAvailabilityV2(domain, sug, count, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test domainAvailabilityV3
+        should("test domainAvailabilityV3") {
+            // uncomment below to test domainAvailabilityV3
+            //val domain : kotlin.String = whoisfreaks.com // kotlin.String | The domain name to check
+            //val sug : kotlin.Boolean = true // kotlin.Boolean | Whether to return TLD suggestions alongside the queried domain.
+            //val count : kotlin.Int = 56 // kotlin.Int | Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is treated as 5.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : DomainAvailabilityResponseV3 = apiInstance.domainAvailabilityV3(domain, sug, count, format)
             //result shouldBe ("TODO")
         }
 

@@ -21,7 +21,9 @@ import okhttp3.HttpUrl
 
 import com.whoisfreaks.client.models.BulkDomainAvailabilityRequest
 import com.whoisfreaks.client.models.BulkDomainAvailabilityResponse
+import com.whoisfreaks.client.models.BulkDomainAvailabilityResponseV3
 import com.whoisfreaks.client.models.DomainAvailabilityResponse
+import com.whoisfreaks.client.models.DomainAvailabilityResponseV3
 import com.whoisfreaks.client.models.ErrorResponse
 
 import com.squareup.moshi.Json
@@ -154,6 +156,109 @@ class DomainAvailabilityApi(basePath: kotlin.String = defaultBasePath, client: C
     /**
      * enum for parameter format
      */
+     enum class FormatBulkDomainAvailabilityV3(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     * Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+     * @param bulkDomainAvailabilityRequest 
+     * @param domain Required for TLD-mode bulk check (base domain). (optional)
+     * @param format  (optional, default to json)
+     * @return BulkDomainAvailabilityResponseV3
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun bulkDomainAvailabilityV3(bulkDomainAvailabilityRequest: BulkDomainAvailabilityRequest, domain: kotlin.String? = null, format: FormatBulkDomainAvailabilityV3? = FormatBulkDomainAvailabilityV3.json) : BulkDomainAvailabilityResponseV3 {
+        val localVarResponse = bulkDomainAvailabilityV3WithHttpInfo(bulkDomainAvailabilityRequest = bulkDomainAvailabilityRequest, domain = domain, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as BulkDomainAvailabilityResponseV3
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     * Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+     * @param bulkDomainAvailabilityRequest 
+     * @param domain Required for TLD-mode bulk check (base domain). (optional)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<BulkDomainAvailabilityResponseV3?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun bulkDomainAvailabilityV3WithHttpInfo(bulkDomainAvailabilityRequest: BulkDomainAvailabilityRequest, domain: kotlin.String?, format: FormatBulkDomainAvailabilityV3?) : ApiResponse<BulkDomainAvailabilityResponseV3?> {
+        val localVariableConfig = bulkDomainAvailabilityV3RequestConfig(bulkDomainAvailabilityRequest = bulkDomainAvailabilityRequest, domain = domain, format = format)
+
+        return request<BulkDomainAvailabilityRequest, BulkDomainAvailabilityResponseV3>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation bulkDomainAvailabilityV3
+     *
+     * @param bulkDomainAvailabilityRequest 
+     * @param domain Required for TLD-mode bulk check (base domain). (optional)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun bulkDomainAvailabilityV3RequestConfig(bulkDomainAvailabilityRequest: BulkDomainAvailabilityRequest, domain: kotlin.String?, format: FormatBulkDomainAvailabilityV3?) : RequestConfig<BulkDomainAvailabilityRequest> {
+        val localVariableBody = bulkDomainAvailabilityRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (domain != null) {
+                    put("domain", listOf(domain.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v3.0/domain/availability",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
      enum class FormatDomainAvailabilityV2(val value: kotlin.String) {
          @Json(name = "json") json("json"),
          @Json(name = "xml") xml("xml");
@@ -253,6 +358,115 @@ class DomainAvailabilityApi(basePath: kotlin.String = defaultBasePath, client: C
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v2.0/domain/availability",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDomainAvailabilityV3(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Domain Availability Check with Lifecycle Stage (v3.0)
+     * Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+     * @param domain The domain name to check
+     * @param sug Whether to return TLD suggestions alongside the queried domain. (optional, default to false)
+     * @param count Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)
+     * @param format  (optional, default to json)
+     * @return DomainAvailabilityResponseV3
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun domainAvailabilityV3(domain: kotlin.String, sug: kotlin.Boolean? = false, count: kotlin.Int? = 5, format: FormatDomainAvailabilityV3? = FormatDomainAvailabilityV3.json) : DomainAvailabilityResponseV3 {
+        val localVarResponse = domainAvailabilityV3WithHttpInfo(domain = domain, sug = sug, count = count, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DomainAvailabilityResponseV3
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Domain Availability Check with Lifecycle Stage (v3.0)
+     * Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+     * @param domain The domain name to check
+     * @param sug Whether to return TLD suggestions alongside the queried domain. (optional, default to false)
+     * @param count Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<DomainAvailabilityResponseV3?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun domainAvailabilityV3WithHttpInfo(domain: kotlin.String, sug: kotlin.Boolean?, count: kotlin.Int?, format: FormatDomainAvailabilityV3?) : ApiResponse<DomainAvailabilityResponseV3?> {
+        val localVariableConfig = domainAvailabilityV3RequestConfig(domain = domain, sug = sug, count = count, format = format)
+
+        return request<Unit, DomainAvailabilityResponseV3>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation domainAvailabilityV3
+     *
+     * @param domain The domain name to check
+     * @param sug Whether to return TLD suggestions alongside the queried domain. (optional, default to false)
+     * @param count Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun domainAvailabilityV3RequestConfig(domain: kotlin.String, sug: kotlin.Boolean?, count: kotlin.Int?, format: FormatDomainAvailabilityV3?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("domain", listOf(domain.toString()))
+                if (sug != null) {
+                    put("sug", listOf(sug.toString()))
+                }
+                if (count != null) {
+                    put("count", listOf(count.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v3.0/domain/availability",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

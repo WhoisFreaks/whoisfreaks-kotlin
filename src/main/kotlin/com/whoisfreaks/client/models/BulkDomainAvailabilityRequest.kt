@@ -20,7 +20,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
+ * Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld.
  *
  * @param domainNames Mode 1: list of full domain names. Cannot be used with tld.
  * @param tld Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames.
