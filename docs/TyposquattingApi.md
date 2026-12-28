@@ -65,7 +65,7 @@ Configure ApiKeyAuth:
 
 <a id="typosquatting"></a>
 # **typosquatting**
-> TyposquattingResponse typosquatting(keyword, pattern, pageToken)
+> TyposquattingResponse typosquatting(keyword, pattern, pageToken, includeCombos)
 
 Typosquatting Lookup
 
@@ -81,8 +81,9 @@ val apiInstance = TyposquattingApi()
 val keyword : kotlin.String = whoisfreaks // kotlin.String | 
 val pattern : kotlin.String = whois* // kotlin.String | 
 val pageToken : kotlin.String = pageToken_example // kotlin.String | 
+val includeCombos : kotlin.Boolean = true // kotlin.Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
 try {
-    val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken)
+    val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken, includeCombos)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TyposquattingApi#typosquatting")
@@ -96,9 +97,10 @@ try {
 ### Parameters
 | **keyword** | **kotlin.String**|  | [optional] |
 | **pattern** | **kotlin.String**|  | [optional] |
+| **pageToken** | **kotlin.String**|  | [optional] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **pageToken** | **kotlin.String**|  | [optional] |
+| **includeCombos** | **kotlin.Boolean**| Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false] |
 
 ### Return type
 

@@ -45,7 +45,8 @@ class TyposquattingApiTest : ShouldSpec() {
             //val keyword : kotlin.String = whoisfreaks // kotlin.String | 
             //val pattern : kotlin.String = whois* // kotlin.String | 
             //val pageToken : kotlin.String = pageToken_example // kotlin.String | 
-            //val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken)
+            //val includeCombos : kotlin.Boolean = true // kotlin.Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+            //val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken, includeCombos)
             //result shouldBe ("TODO")
         }
 

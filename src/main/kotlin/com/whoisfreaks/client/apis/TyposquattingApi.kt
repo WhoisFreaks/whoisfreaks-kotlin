@@ -147,6 +147,7 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * @param keyword  (optional)
      * @param pattern  (optional)
      * @param pageToken  (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
      * @return TyposquattingResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -156,8 +157,8 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun typosquatting(keyword: kotlin.String? = null, pattern: kotlin.String? = null, pageToken: kotlin.String? = null) : TyposquattingResponse {
-        val localVarResponse = typosquattingWithHttpInfo(keyword = keyword, pattern = pattern, pageToken = pageToken)
+    fun typosquatting(keyword: kotlin.String? = null, pattern: kotlin.String? = null, pageToken: kotlin.String? = null, includeCombos: kotlin.Boolean? = false) : TyposquattingResponse {
+        val localVarResponse = typosquattingWithHttpInfo(keyword = keyword, pattern = pattern, pageToken = pageToken, includeCombos = includeCombos)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TyposquattingResponse
@@ -180,14 +181,15 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * @param keyword  (optional)
      * @param pattern  (optional)
      * @param pageToken  (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
      * @return ApiResponse<TyposquattingResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun typosquattingWithHttpInfo(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?) : ApiResponse<TyposquattingResponse?> {
-        val localVariableConfig = typosquattingRequestConfig(keyword = keyword, pattern = pattern, pageToken = pageToken)
+    fun typosquattingWithHttpInfo(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, includeCombos: kotlin.Boolean?) : ApiResponse<TyposquattingResponse?> {
+        val localVariableConfig = typosquattingRequestConfig(keyword = keyword, pattern = pattern, pageToken = pageToken, includeCombos = includeCombos)
 
         return request<Unit, TyposquattingResponse>(
             localVariableConfig
@@ -200,9 +202,10 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * @param keyword  (optional)
      * @param pattern  (optional)
      * @param pageToken  (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
      * @return RequestConfig
      */
-    fun typosquattingRequestConfig(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?) : RequestConfig<Unit> {
+    fun typosquattingRequestConfig(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, includeCombos: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -214,6 +217,9 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
                 }
                 if (pageToken != null) {
                     put("pageToken", listOf(pageToken.toString()))
+                }
+                if (includeCombos != null) {
+                    put("includeCombos", listOf(includeCombos.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
