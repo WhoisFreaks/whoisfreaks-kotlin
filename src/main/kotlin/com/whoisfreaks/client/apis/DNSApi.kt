@@ -25,9 +25,11 @@ import com.whoisfreaks.client.models.DnsResponse
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponseV22
+import com.whoisfreaks.client.models.HistoricalDnsResponseV24
 import com.whoisfreaks.client.models.ReverseDnsResponse
 import com.whoisfreaks.client.models.ReverseDnsResponseV22
 import com.whoisfreaks.client.models.ReverseDnsResponseV23
+import com.whoisfreaks.client.models.ReverseDnsResponseV24
 
 import com.squareup.moshi.Json
 
@@ -73,9 +75,11 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Bulk DNS Lookup
      * Up to 100 domains + 100 IPs in one request.
-     * @param type  (default to "all")
+     * @param type 
      * @param dnsBulkRequest 
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)
+     * @param isAuthoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return BulkDnsResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -85,8 +89,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsBulk(type: kotlin.String = "all", dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk? = FormatDnsBulk.json) : BulkDnsResponse {
-        val localVarResponse = dnsBulkWithHttpInfo(type = type, dnsBulkRequest = dnsBulkRequest, format = format)
+    fun dnsBulk(type: kotlin.String, dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk? = FormatDnsBulk.json, cnameDepth: kotlin.Int? = 0, isAuthoritative: kotlin.Boolean? = false) : BulkDnsResponse {
+        val localVarResponse = dnsBulkWithHttpInfo(type = type, dnsBulkRequest = dnsBulkRequest, format = format, cnameDepth = cnameDepth, isAuthoritative = isAuthoritative)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BulkDnsResponse
@@ -106,17 +110,19 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Bulk DNS Lookup
      * Up to 100 domains + 100 IPs in one request.
-     * @param type  (default to "all")
+     * @param type 
      * @param dnsBulkRequest 
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)
+     * @param isAuthoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return ApiResponse<BulkDnsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dnsBulkWithHttpInfo(type: kotlin.String, dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk?) : ApiResponse<BulkDnsResponse?> {
-        val localVariableConfig = dnsBulkRequestConfig(type = type, dnsBulkRequest = dnsBulkRequest, format = format)
+    fun dnsBulkWithHttpInfo(type: kotlin.String, dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk?, cnameDepth: kotlin.Int?, isAuthoritative: kotlin.Boolean?) : ApiResponse<BulkDnsResponse?> {
+        val localVariableConfig = dnsBulkRequestConfig(type = type, dnsBulkRequest = dnsBulkRequest, format = format, cnameDepth = cnameDepth, isAuthoritative = isAuthoritative)
 
         return request<DnsBulkRequest, BulkDnsResponse>(
             localVariableConfig
@@ -126,18 +132,26 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * To obtain the request config of the operation dnsBulk
      *
-     * @param type  (default to "all")
+     * @param type 
      * @param dnsBulkRequest 
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)
+     * @param isAuthoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return RequestConfig
      */
-    fun dnsBulkRequestConfig(type: kotlin.String, dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk?) : RequestConfig<DnsBulkRequest> {
+    fun dnsBulkRequestConfig(type: kotlin.String, dnsBulkRequest: DnsBulkRequest, format: FormatDnsBulk?, cnameDepth: kotlin.Int?, isAuthoritative: kotlin.Boolean?) : RequestConfig<DnsBulkRequest> {
         val localVariableBody = dnsBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 put("type", listOf(type.toString()))
                 if (format != null) {
                     put("format", listOf(format.value))
+                }
+                if (cnameDepth != null) {
+                    put("cname_depth", listOf(cnameDepth.toString()))
+                }
+                if (isAuthoritative != null) {
+                    put("isAuthoritative", listOf(isAuthoritative.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -175,7 +189,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup
      * All historical DNS records. 2 credits per page (100 records/page).
      * @param domainName 
-     * @param type  (default to "all")
+     * @param type 
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
      * @return HistoricalDnsResponse
@@ -187,7 +201,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsHistorical(domainName: kotlin.String, type: kotlin.String = "all", page: kotlin.Int? = 1, format: FormatDnsHistorical? = FormatDnsHistorical.json) : HistoricalDnsResponse {
+    fun dnsHistorical(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int? = 1, format: FormatDnsHistorical? = FormatDnsHistorical.json) : HistoricalDnsResponse {
         val localVarResponse = dnsHistoricalWithHttpInfo(domainName = domainName, type = type, page = page, format = format)
 
         return when (localVarResponse.responseType) {
@@ -209,7 +223,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup
      * All historical DNS records. 2 credits per page (100 records/page).
      * @param domainName 
-     * @param type  (default to "all")
+     * @param type 
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
      * @return ApiResponse<HistoricalDnsResponse?>
@@ -230,7 +244,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * To obtain the request config of the operation dnsHistorical
      *
      * @param domainName 
-     * @param type  (default to "all")
+     * @param type 
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
      * @return RequestConfig
@@ -316,7 +330,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup (v2.2)
      * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -330,7 +344,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsHistoricalV22(domainName: kotlin.String, type: kotlin.String = "all", page: kotlin.Int? = 1, sort: SortDnsHistoricalV22? = null, sortBy: SortByDnsHistoricalV22? = SortByDnsHistoricalV22.lastSeen, format: FormatDnsHistoricalV22? = FormatDnsHistoricalV22.json) : HistoricalDnsResponseV22 {
+    fun dnsHistoricalV22(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int? = 1, sort: SortDnsHistoricalV22? = null, sortBy: SortByDnsHistoricalV22? = SortByDnsHistoricalV22.lastSeen, format: FormatDnsHistoricalV22? = FormatDnsHistoricalV22.json) : HistoricalDnsResponseV22 {
         val localVarResponse = dnsHistoricalV22WithHttpInfo(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
 
         return when (localVarResponse.responseType) {
@@ -352,7 +366,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup (v2.2)
      * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -375,7 +389,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * To obtain the request config of the operation dnsHistoricalV22
      *
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -469,7 +483,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup (v2.3)
      * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -483,7 +497,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsHistoricalV23(domainName: kotlin.String, type: kotlin.String = "all", page: kotlin.Int? = 1, sort: SortDnsHistoricalV23? = null, sortBy: SortByDnsHistoricalV23? = SortByDnsHistoricalV23.lastSeen, format: FormatDnsHistoricalV23? = FormatDnsHistoricalV23.json) : HistoricalDnsResponseV22 {
+    fun dnsHistoricalV23(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int? = 1, sort: SortDnsHistoricalV23? = null, sortBy: SortByDnsHistoricalV23? = SortByDnsHistoricalV23.lastSeen, format: FormatDnsHistoricalV23? = FormatDnsHistoricalV23.json) : HistoricalDnsResponseV22 {
         val localVarResponse = dnsHistoricalV23WithHttpInfo(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
 
         return when (localVarResponse.responseType) {
@@ -505,7 +519,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * Historical DNS Lookup (v2.3)
      * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -528,7 +542,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      * To obtain the request config of the operation dnsHistoricalV23
      *
      * @param domainName Domain to look up.
-     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
      * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
@@ -568,6 +582,159 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     }
 
     /**
+     * enum for parameter sort
+     */
+     enum class SortDnsHistoricalV24(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsHistoricalV24(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsHistoricalV24(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Historical DNS Lookup (v2.4)
+     * Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return HistoricalDnsResponseV24
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsHistoricalV24(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int? = 1, sort: SortDnsHistoricalV24? = null, sortBy: SortByDnsHistoricalV24? = SortByDnsHistoricalV24.lastSeen, format: FormatDnsHistoricalV24? = FormatDnsHistoricalV24.json) : HistoricalDnsResponseV24 {
+        val localVarResponse = dnsHistoricalV24WithHttpInfo(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as HistoricalDnsResponseV24
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Historical DNS Lookup (v2.4)
+     * Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up.
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<HistoricalDnsResponseV24?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsHistoricalV24WithHttpInfo(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV24?, sortBy: SortByDnsHistoricalV24?, format: FormatDnsHistoricalV24?) : ApiResponse<HistoricalDnsResponseV24?> {
+        val localVariableConfig = dnsHistoricalV24RequestConfig(domainName = domainName, type = type, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, HistoricalDnsResponseV24>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsHistoricalV24
+     *
+     * @param domainName Domain to look up.
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsHistoricalV24RequestConfig(domainName: kotlin.String, type: kotlin.String, page: kotlin.Int?, sort: SortDnsHistoricalV24?, sortBy: SortByDnsHistoricalV24?, format: FormatDnsHistoricalV24?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("domainName", listOf(domainName.toString()))
+                put("type", listOf(type.toString()))
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.4/dns/historical",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter format
      */
      enum class FormatDnsLive(val value: kotlin.String) {
@@ -587,10 +754,13 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Live DNS Lookup
      * Real-time DNS record lookup. 1 credit per query.
-     * @param type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param domainName  (optional)
      * @param ipAddress Use for PTR lookups (optional)
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)
+     * @param relativeRecords Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)
+     * @param isAuthoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return DnsResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -600,8 +770,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dnsLive(type: kotlin.String = "all", domainName: kotlin.String? = null, ipAddress: kotlin.String? = null, format: FormatDnsLive? = FormatDnsLive.json) : DnsResponse {
-        val localVarResponse = dnsLiveWithHttpInfo(type = type, domainName = domainName, ipAddress = ipAddress, format = format)
+    fun dnsLive(type: kotlin.String, domainName: kotlin.String? = null, ipAddress: kotlin.String? = null, format: FormatDnsLive? = FormatDnsLive.json, cnameDepth: kotlin.Int? = 0, relativeRecords: kotlin.Boolean? = true, isAuthoritative: kotlin.Boolean? = false) : DnsResponse {
+        val localVarResponse = dnsLiveWithHttpInfo(type = type, domainName = domainName, ipAddress = ipAddress, format = format, cnameDepth = cnameDepth, relativeRecords = relativeRecords, isAuthoritative = isAuthoritative)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DnsResponse
@@ -621,18 +791,21 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Live DNS Lookup
      * Real-time DNS record lookup. 1 credit per query.
-     * @param type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param domainName  (optional)
      * @param ipAddress Use for PTR lookups (optional)
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)
+     * @param relativeRecords Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)
+     * @param isAuthoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return ApiResponse<DnsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dnsLiveWithHttpInfo(type: kotlin.String, domainName: kotlin.String?, ipAddress: kotlin.String?, format: FormatDnsLive?) : ApiResponse<DnsResponse?> {
-        val localVariableConfig = dnsLiveRequestConfig(type = type, domainName = domainName, ipAddress = ipAddress, format = format)
+    fun dnsLiveWithHttpInfo(type: kotlin.String, domainName: kotlin.String?, ipAddress: kotlin.String?, format: FormatDnsLive?, cnameDepth: kotlin.Int?, relativeRecords: kotlin.Boolean?, isAuthoritative: kotlin.Boolean?) : ApiResponse<DnsResponse?> {
+        val localVariableConfig = dnsLiveRequestConfig(type = type, domainName = domainName, ipAddress = ipAddress, format = format, cnameDepth = cnameDepth, relativeRecords = relativeRecords, isAuthoritative = isAuthoritative)
 
         return request<Unit, DnsResponse>(
             localVariableConfig
@@ -642,13 +815,16 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * To obtain the request config of the operation dnsLive
      *
-     * @param type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME (default to "all")
+     * @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param domainName  (optional)
      * @param ipAddress Use for PTR lookups (optional)
      * @param format  (optional, default to json)
+     * @param cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)
+     * @param relativeRecords Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)
+     * @param isAuthoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      * @return RequestConfig
      */
-    fun dnsLiveRequestConfig(type: kotlin.String, domainName: kotlin.String?, ipAddress: kotlin.String?, format: FormatDnsLive?) : RequestConfig<Unit> {
+    fun dnsLiveRequestConfig(type: kotlin.String, domainName: kotlin.String?, ipAddress: kotlin.String?, format: FormatDnsLive?, cnameDepth: kotlin.Int?, relativeRecords: kotlin.Boolean?, isAuthoritative: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -661,6 +837,15 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
                 put("type", listOf(type.toString()))
                 if (format != null) {
                     put("format", listOf(format.value))
+                }
+                if (cnameDepth != null) {
+                    put("cnameDepth", listOf(cnameDepth.toString()))
+                }
+                if (relativeRecords != null) {
+                    put("relativeRecords", listOf(relativeRecords.toString()))
+                }
+                if (isAuthoritative != null) {
+                    put("isAuthoritative", listOf(isAuthoritative.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -686,7 +871,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
          @Json(name = "ns") ns("ns"),
          @Json(name = "aaaa") aaaa("aaaa"),
          @Json(name = "txt") txt("txt"),
-         @Json(name = "soa") soa("soa");
+         @Json(name = "soa") soa("soa"),
+         @Json(name = "spf") spf("spf");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use
@@ -735,7 +921,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup
      * Search domains by IP or DNS value. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type 
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
@@ -771,7 +957,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup
      * Search domains by IP or DNS value. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type 
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
@@ -794,7 +980,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * To obtain the request config of the operation dnsReverse
      *
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type 
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
@@ -844,7 +1030,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
          @Json(name = "ns") ns("ns"),
          @Json(name = "aaaa") aaaa("aaaa"),
          @Json(name = "txt") txt("txt"),
-         @Json(name = "soa") soa("soa");
+         @Json(name = "soa") soa("soa"),
+         @Json(name = "spf") spf("spf");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use
@@ -910,7 +1097,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup (v2.2)
      * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -947,7 +1134,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup (v2.2)
      * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -971,7 +1158,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * To obtain the request config of the operation dnsReverseV22
      *
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -1025,7 +1212,8 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
          @Json(name = "ns") ns("ns"),
          @Json(name = "aaaa") aaaa("aaaa"),
          @Json(name = "txt") txt("txt"),
-         @Json(name = "soa") soa("soa");
+         @Json(name = "soa") soa("soa"),
+         @Json(name = "spf") spf("spf");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use
@@ -1091,7 +1279,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup (v2.3)
      * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -1128,7 +1316,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * Reverse DNS Lookup (v2.3)
      * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -1152,7 +1340,7 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
     /**
      * To obtain the request config of the operation dnsReverseV23
      *
-     * @param `value` IP, CIDR, or record value
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param type DNS record type to search by.
      * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page Page of results to return. Defaults to 1. (optional, default to 1)
@@ -1189,6 +1377,188 @@ class DNSApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = A
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v2.3/dns/reverse",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter type
+     */
+     enum class TypeDnsReverseV24(val value: kotlin.String) {
+         @Json(name = "a") a("a"),
+         @Json(name = "mx") mx("mx"),
+         @Json(name = "cname") cname("cname"),
+         @Json(name = "ns") ns("ns"),
+         @Json(name = "aaaa") aaaa("aaaa"),
+         @Json(name = "txt") txt("txt"),
+         @Json(name = "soa") soa("soa"),
+         @Json(name = "spf") spf("spf");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class SortDnsReverseV24(val value: kotlin.String) {
+         @Json(name = "asc") asc("asc"),
+         @Json(name = "desc") desc("desc");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter sortBy
+     */
+     enum class SortByDnsReverseV24(val value: kotlin.String) {
+         @Json(name = "firstSeen") firstSeen("firstSeen"),
+         @Json(name = "lastSeen") lastSeen("lastSeen");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatDnsReverseV24(val value: kotlin.String) {
+         @Json(name = "json") json("json"),
+         @Json(name = "xml") xml("xml");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * Reverse DNS Lookup (v2.4)
+     * Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ReverseDnsResponseV24
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun dnsReverseV24(`value`: kotlin.String, type: TypeDnsReverseV24, exact: kotlin.Boolean? = false, page: kotlin.Int? = 1, sort: SortDnsReverseV24? = null, sortBy: SortByDnsReverseV24? = SortByDnsReverseV24.lastSeen, format: FormatDnsReverseV24? = FormatDnsReverseV24.json) : ReverseDnsResponseV24 {
+        val localVarResponse = dnsReverseV24WithHttpInfo(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ReverseDnsResponseV24
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.4)
+     * Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse<ReverseDnsResponseV24?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun dnsReverseV24WithHttpInfo(`value`: kotlin.String, type: TypeDnsReverseV24, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV24?, sortBy: SortByDnsReverseV24?, format: FormatDnsReverseV24?) : ApiResponse<ReverseDnsResponseV24?> {
+        val localVariableConfig = dnsReverseV24RequestConfig(`value` = `value`, type = type, exact = exact, page = page, sort = sort, sortBy = sortBy, format = format)
+
+        return request<Unit, ReverseDnsResponseV24>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation dnsReverseV24
+     *
+     * @param `value` What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+     * @param type DNS record type to search by.
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return RequestConfig
+     */
+    fun dnsReverseV24RequestConfig(`value`: kotlin.String, type: TypeDnsReverseV24, exact: kotlin.Boolean?, page: kotlin.Int?, sort: SortDnsReverseV24?, sortBy: SortByDnsReverseV24?, format: FormatDnsReverseV24?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("value", listOf(`value`.toString()))
+                put("type", listOf(type.value))
+                if (exact != null) {
+                    put("exact", listOf(exact.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.value))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2.4/dns/reverse",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

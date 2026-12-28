@@ -25,9 +25,11 @@ import com.whoisfreaks.client.models.DnsResponse
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponse
 import com.whoisfreaks.client.models.HistoricalDnsResponseV22
+import com.whoisfreaks.client.models.HistoricalDnsResponseV24
 import com.whoisfreaks.client.models.ReverseDnsResponse
 import com.whoisfreaks.client.models.ReverseDnsResponseV22
 import com.whoisfreaks.client.models.ReverseDnsResponseV23
+import com.whoisfreaks.client.models.ReverseDnsResponseV24
 
 class DNSApiTest : ShouldSpec() {
     init {
@@ -40,7 +42,9 @@ class DNSApiTest : ShouldSpec() {
             //val type : kotlin.String = A,MX,TXT // kotlin.String | 
             //val dnsBulkRequest : DnsBulkRequest =  // DnsBulkRequest | 
             //val format : kotlin.String = format_example // kotlin.String | 
-            //val result : BulkDnsResponse = apiInstance.dnsBulk(type, dnsBulkRequest, format)
+            //val cnameDepth : kotlin.Int = 56 // kotlin.Int | How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative=true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth.
+            //val isAuthoritative : kotlin.Boolean = true // kotlin.Boolean | Set true to read the records from each zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database.
+            //val result : BulkDnsResponse = apiInstance.dnsBulk(type, dnsBulkRequest, format, cnameDepth, isAuthoritative)
             //result shouldBe ("TODO")
         }
 
@@ -59,7 +63,7 @@ class DNSApiTest : ShouldSpec() {
         should("test dnsHistoricalV22") {
             // uncomment below to test dnsHistoricalV22
             //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to look up.
-            //val type : kotlin.String = A,MX,TXT // kotlin.String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
             //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
             //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
             //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
@@ -72,7 +76,7 @@ class DNSApiTest : ShouldSpec() {
         should("test dnsHistoricalV23") {
             // uncomment below to test dnsHistoricalV23
             //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to look up.
-            //val type : kotlin.String = A,MX,TXT // kotlin.String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
             //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
             //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
             //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
@@ -81,21 +85,37 @@ class DNSApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test dnsHistoricalV24
+        should("test dnsHistoricalV24") {
+            // uncomment below to test dnsHistoricalV24
+            //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | Domain to look up.
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : HistoricalDnsResponseV24 = apiInstance.dnsHistoricalV24(domainName, type, page, sort, sortBy, format)
+            //result shouldBe ("TODO")
+        }
+
         // to test dnsLive
         should("test dnsLive") {
             // uncomment below to test dnsLive
-            //val type : kotlin.String = A,MX,TXT // kotlin.String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+            //val type : kotlin.String = A,MX,TXT // kotlin.String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
             //val domainName : kotlin.String = whoisfreaks.com // kotlin.String | 
             //val ipAddress : kotlin.String = 8.8.8.8 // kotlin.String | Use for PTR lookups
             //val format : kotlin.String = format_example // kotlin.String | 
-            //val result : DnsResponse = apiInstance.dnsLive(type, domainName, ipAddress, format)
+            //val cnameDepth : kotlin.Int = 1 // kotlin.Int | How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords=false or isAuthoritative=true to leave them out.
+            //val relativeRecords : kotlin.Boolean = true // kotlin.Boolean | Keeps the records picked up for other names along the way, such as a CNAME target's own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way.
+            //val isAuthoritative : kotlin.Boolean = true // kotlin.Boolean | Set true to read the records from the zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database.
+            //val result : DnsResponse = apiInstance.dnsLive(type, domainName, ipAddress, format, cnameDepth, relativeRecords, isAuthoritative)
             //result shouldBe ("TODO")
         }
 
         // to test dnsReverse
         should("test dnsReverse") {
             // uncomment below to test dnsReverse
-            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
             //val type : kotlin.String = type_example // kotlin.String | 
             //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
             //val page : kotlin.Int = 1 // kotlin.Int | 
@@ -108,7 +128,7 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsReverseV22
         should("test dnsReverseV22") {
             // uncomment below to test dnsReverseV22
-            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
             //val type : kotlin.String = type_example // kotlin.String | DNS record type to search by.
             //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
             //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
@@ -122,7 +142,7 @@ class DNSApiTest : ShouldSpec() {
         // to test dnsReverseV23
         should("test dnsReverseV23") {
             // uncomment below to test dnsReverseV23
-            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | IP, CIDR, or record value
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
             //val type : kotlin.String = type_example // kotlin.String | DNS record type to search by.
             //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
             //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
@@ -130,6 +150,20 @@ class DNSApiTest : ShouldSpec() {
             //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
             //val format : kotlin.String = format_example // kotlin.String | 
             //val result : ReverseDnsResponseV23 = apiInstance.dnsReverseV23(`value`, type, exact, page, sort, sortBy, format)
+            //result shouldBe ("TODO")
+        }
+
+        // to test dnsReverseV24
+        should("test dnsReverseV24") {
+            // uncomment below to test dnsReverseV24
+            //val `value` : kotlin.String = 8.8.8.8 // kotlin.String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+            //val type : kotlin.String = type_example // kotlin.String | DNS record type to search by.
+            //val exact : kotlin.Boolean = true // kotlin.Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+            //val page : kotlin.Int = 1 // kotlin.Int | Page of results to return. Defaults to 1.
+            //val sort : kotlin.String = sort_example // kotlin.String | Sort direction. Omit to leave the results unsorted.
+            //val sortBy : kotlin.String = sortBy_example // kotlin.String | Field to sort on. Only applies when sort is given.
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val result : ReverseDnsResponseV24 = apiInstance.dnsReverseV24(`value`, type, exact, page, sort, sortBy, format)
             //result shouldBe ("TODO")
         }
 

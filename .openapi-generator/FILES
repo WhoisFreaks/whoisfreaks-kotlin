@@ -43,7 +43,9 @@ docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
 docs/DnsEntryV22.md
+docs/DnsEntryV24.md
 docs/DnsRecord.md
+docs/DnsRecordV24.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
@@ -64,6 +66,7 @@ docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
 docs/HistoricalDnsResponseV22.md
+docs/HistoricalDnsResponseV24.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -90,6 +93,7 @@ docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseDnsResponseV24.md
 docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
 docs/ReverseWhoisV3Response.md
@@ -209,7 +213,9 @@ src/main/kotlin/com/whoisfreaks/client/models/DgaFeatures.kt
 src/main/kotlin/com/whoisfreaks/client/models/DgaScore.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsBulkRequest.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsEntryV22.kt
+src/main/kotlin/com/whoisfreaks/client/models/DnsEntryV24.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsRecord.kt
+src/main/kotlin/com/whoisfreaks/client/models/DnsRecordV24.kt
 src/main/kotlin/com/whoisfreaks/client/models/DnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItem.kt
 src/main/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemV3.kt
@@ -227,6 +233,7 @@ src/main/kotlin/com/whoisfreaks/client/models/GeoNetwork.kt
 src/main/kotlin/com/whoisfreaks/client/models/GeolocationResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponseV22.kt
+src/main/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponseV24.kt
 src/main/kotlin/com/whoisfreaks/client/models/InetNum.kt
 src/main/kotlin/com/whoisfreaks/client/models/IpLocation.kt
 src/main/kotlin/com/whoisfreaks/client/models/IpReputationResponse.kt
@@ -251,6 +258,7 @@ src/main/kotlin/com/whoisfreaks/client/models/ResellerContactV3.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV22.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV23.kt
+src/main/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV24.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisCountResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/ReverseWhoisV3Response.kt
@@ -343,7 +351,9 @@ src/test/kotlin/com/whoisfreaks/client/models/DgaFeaturesTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DgaScoreTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsBulkRequestTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsEntryV22Test.kt
+src/test/kotlin/com/whoisfreaks/client/models/DnsEntryV24Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsRecordTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/DnsRecordV24Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/DnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/DomainAvailabilityItemV3Test.kt
@@ -361,6 +371,7 @@ src/test/kotlin/com/whoisfreaks/client/models/GeoNetworkTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/GeolocationResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponseV22Test.kt
+src/test/kotlin/com/whoisfreaks/client/models/HistoricalDnsResponseV24Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/InetNumTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/IpLocationTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/IpReputationResponseTest.kt
@@ -385,6 +396,7 @@ src/test/kotlin/com/whoisfreaks/client/models/ResellerContactV3Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV22Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV23Test.kt
+src/test/kotlin/com/whoisfreaks/client/models/ReverseDnsResponseV24Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisCountResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/ReverseWhoisV3ResponseTest.kt
