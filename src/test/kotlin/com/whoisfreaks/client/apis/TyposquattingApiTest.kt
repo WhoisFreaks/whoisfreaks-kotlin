@@ -22,6 +22,7 @@ import com.whoisfreaks.client.apis.TyposquattingApi
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.TyposquatSubdomainsResponse
 import com.whoisfreaks.client.models.TyposquattingResponse
+import com.whoisfreaks.client.models.TyposquattingResponseV31
 
 class TyposquattingApiTest : ShouldSpec() {
     init {
@@ -47,6 +48,17 @@ class TyposquattingApiTest : ShouldSpec() {
             //val pageToken : kotlin.String = pageToken_example // kotlin.String | 
             //val includeCombos : kotlin.Boolean = true // kotlin.Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
             //val result : TyposquattingResponse = apiInstance.typosquatting(keyword, pattern, pageToken, includeCombos)
+            //result shouldBe ("TODO")
+        }
+
+        // to test typosquattingV31
+        should("test typosquattingV31") {
+            // uncomment below to test typosquattingV31
+            //val keyword : kotlin.String = whoisfreaks // kotlin.String | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+            //val pattern : kotlin.String = whois* // kotlin.String | Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both.
+            //val pageToken : kotlin.String = pageToken_example // kotlin.String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+            //val includeCombos : kotlin.Boolean = true // kotlin.Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+            //val result : TyposquattingResponseV31 = apiInstance.typosquattingV31(keyword, pattern, pageToken, includeCombos)
             //result shouldBe ("TODO")
         }
 

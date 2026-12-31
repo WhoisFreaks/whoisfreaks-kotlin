@@ -129,7 +129,9 @@ docs/TyposquatSubdomain.md
 docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
+docs/TyposquattingDomainV31.md
 docs/TyposquattingResponse.md
+docs/TyposquattingResponseV31.md
 docs/UpdateFrequencies.md
 docs/WHOISApi.md
 docs/WhoisHistoricalItem.md
@@ -290,7 +292,9 @@ src/main/kotlin/com/whoisfreaks/client/models/TrustSignals.kt
 src/main/kotlin/com/whoisfreaks/client/models/TyposquatSubdomain.kt
 src/main/kotlin/com/whoisfreaks/client/models/TyposquatSubdomainsResponse.kt
 src/main/kotlin/com/whoisfreaks/client/models/TyposquattingDomain.kt
+src/main/kotlin/com/whoisfreaks/client/models/TyposquattingDomainV31.kt
 src/main/kotlin/com/whoisfreaks/client/models/TyposquattingResponse.kt
+src/main/kotlin/com/whoisfreaks/client/models/TyposquattingResponseV31.kt
 src/main/kotlin/com/whoisfreaks/client/models/UpdateFrequencies.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisHistoricalItem.kt
 src/main/kotlin/com/whoisfreaks/client/models/WhoisHistoricalResponse.kt
@@ -428,7 +432,9 @@ src/test/kotlin/com/whoisfreaks/client/models/TrustSignalsTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/TyposquatSubdomainTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/TyposquatSubdomainsResponseTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/TyposquattingDomainTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/TyposquattingDomainV31Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/TyposquattingResponseTest.kt
+src/test/kotlin/com/whoisfreaks/client/models/TyposquattingResponseV31Test.kt
 src/test/kotlin/com/whoisfreaks/client/models/UpdateFrequenciesTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisHistoricalItemTest.kt
 src/test/kotlin/com/whoisfreaks/client/models/WhoisHistoricalResponseTest.kt

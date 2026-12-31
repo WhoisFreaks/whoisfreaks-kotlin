@@ -58,7 +58,7 @@ A live WHOIS lookup returns structured JSON like this (trimmed):
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.32.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.33.0")
 ```
 
 ## Get an API key
@@ -222,6 +222,7 @@ All URIs are relative to `https://api.whoisfreaks.com`, except `databaseFileStat
 | DomainAvailabilityApi | [bulkDomainAvailabilityV2](docs/DomainAvailabilityApi.md#bulkdomainavailabilityv2) | POST /v2.0/domain/availability | Bulk Domain Availability Check |
 | DomainAvailabilityApi | [domainAvailabilityV2](docs/DomainAvailabilityApi.md#domainavailabilityv2) | GET /v2.0/domain/availability | Domain Availability Check with Suggestions |
 | TyposquattingApi | [typosquatting](docs/TyposquattingApi.md#typosquatting) | GET /v3.0/domain/typos | Typosquatting Lookup |
+| TyposquattingApi | [typosquattingV31](docs/TyposquattingApi.md#typosquattingv31) | GET /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 | DomainReputationApi | [domainReputation](docs/DomainReputationApi.md#domainreputation) | GET /v1/domain/security | Domain Reputation Lookup |
 
 ### IP geolocation and reputation

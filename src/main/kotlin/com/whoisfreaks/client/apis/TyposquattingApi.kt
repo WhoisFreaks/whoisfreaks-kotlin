@@ -22,6 +22,7 @@ import okhttp3.HttpUrl
 import com.whoisfreaks.client.models.ErrorResponse
 import com.whoisfreaks.client.models.TyposquatSubdomainsResponse
 import com.whoisfreaks.client.models.TyposquattingResponse
+import com.whoisfreaks.client.models.TyposquattingResponseV31
 
 import com.squareup.moshi.Json
 
@@ -228,6 +229,100 @@ class TyposquattingApi(basePath: kotlin.String = defaultBasePath, client: Call.F
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v3.0/domain/typos",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * Typosquatting Lookup with Variant Type (v3.1)
+     * Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
+     * @return TyposquattingResponseV31
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun typosquattingV31(keyword: kotlin.String? = null, pattern: kotlin.String? = null, pageToken: kotlin.String? = null, includeCombos: kotlin.Boolean? = false) : TyposquattingResponseV31 {
+        val localVarResponse = typosquattingV31WithHttpInfo(keyword = keyword, pattern = pattern, pageToken = pageToken, includeCombos = includeCombos)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TyposquattingResponseV31
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * Typosquatting Lookup with Variant Type (v3.1)
+     * Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
+     * @return ApiResponse<TyposquattingResponseV31?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun typosquattingV31WithHttpInfo(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, includeCombos: kotlin.Boolean?) : ApiResponse<TyposquattingResponseV31?> {
+        val localVariableConfig = typosquattingV31RequestConfig(keyword = keyword, pattern = pattern, pageToken = pageToken, includeCombos = includeCombos)
+
+        return request<Unit, TyposquattingResponseV31>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation typosquattingV31
+     *
+     * @param keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+     * @param pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)
+     * @param pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+     * @param includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
+     * @return RequestConfig
+     */
+    fun typosquattingV31RequestConfig(keyword: kotlin.String?, pattern: kotlin.String?, pageToken: kotlin.String?, includeCombos: kotlin.Boolean?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (keyword != null) {
+                    put("keyword", listOf(keyword.toString()))
+                }
+                if (pattern != null) {
+                    put("pattern", listOf(pattern.toString()))
+                }
+                if (pageToken != null) {
+                    put("pageToken", listOf(pageToken.toString()))
+                }
+                if (includeCombos != null) {
+                    put("includeCombos", listOf(includeCombos.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v3.1/domain/typos",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

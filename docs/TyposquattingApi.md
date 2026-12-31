@@ -6,6 +6,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | ------------- | ------------- | ------------- |
 | [**subdomainTyposquatting**](TyposquattingApi.md#subdomainTyposquatting) | **GET** /v3.0/subdomains/typos | Subdomain Typosquatting Lookup |
 | [**typosquatting**](TyposquattingApi.md#typosquatting) | **GET** /v3.0/domain/typos | Typosquatting Lookup |
+| [**typosquattingV31**](TyposquattingApi.md#typosquattingV31) | **GET** /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 
 
 <a id="subdomainTyposquatting"></a>
@@ -105,6 +106,61 @@ try {
 ### Return type
 
 [**TyposquattingResponse**](TyposquattingResponse.md)
+
+### Authorization
+
+
+Configure ApiKeyAuth:
+    ApiClient.apiKey["apiKey"] = ""
+    ApiClient.apiKeyPrefix["apiKey"] = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="typosquattingV31"></a>
+# **typosquattingV31**
+> TyposquattingResponseV31 typosquattingV31(keyword, pattern, pageToken, includeCombos)
+
+Typosquatting Lookup with Variant Type (v3.1)
+
+Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+
+### Example
+```kotlin
+// Import classes:
+//import com.whoisfreaks.client.infrastructure.*
+//import com.whoisfreaks.client.models.*
+
+val apiInstance = TyposquattingApi()
+val keyword : kotlin.String = whoisfreaks // kotlin.String | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+val pattern : kotlin.String = whois* // kotlin.String | Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both.
+val pageToken : kotlin.String = pageToken_example // kotlin.String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+val includeCombos : kotlin.Boolean = true // kotlin.Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+try {
+    val result : TyposquattingResponseV31 = apiInstance.typosquattingV31(keyword, pattern, pageToken, includeCombos)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TyposquattingApi#typosquattingV31")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TyposquattingApi#typosquattingV31")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **keyword** | **kotlin.String**| Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. | [optional] |
+| **pattern** | **kotlin.String**| Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. | [optional] |
+| **pageToken** | **kotlin.String**| Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. | [optional] |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **includeCombos** | **kotlin.Boolean**| Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false] |
+
+### Return type
+
+[**TyposquattingResponseV31**](TyposquattingResponseV31.md)
 
 ### Authorization
 
